@@ -1,0 +1,124 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { motion } from "motion/react";
+import { useI18n } from "../i18n";
+
+interface FooterProps {
+  showCTA?: boolean;
+}
+
+const Footer = ({ showCTA = true }: FooterProps) => {
+  const { t } = useI18n();
+
+  return (
+    <footer className="w-full pt-16 sm:pt-24 pb-8 sm:pb-12 px-4 sm:px-6 md:px-12 relative overflow-hidden" 
+            style={{ 
+              background: 'linear-gradient(to bottom, transparent 0%, var(--overlay-soft) 50%, var(--overlay-mid) 100%)',
+              borderTop: '1px solid var(--glass-stroke)',
+            }}>
+      {/* Atmospheric Background Glows */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-[var(--overlay-line)] to-transparent" />
+      <div className="absolute -top-48 left-1/4 w-[600px] h-[600px] bg-[color:var(--glass-bg)] blur-[120px] rounded-full pointer-events-none" />
+      
+      <div className="max-w-[1200px] mx-auto relative z-10">
+        {/* Large Minimal CTA */}
+        {showCTA && (
+          <div className="mb-16 sm:mb-32 group/cta cursor-pointer">
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="flex flex-col gap-3 sm:gap-4"
+            >
+              <div className="flex items-center gap-2 sm:gap-3">
+                <div className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_12px_rgba(52,211,153,0.6)]" />
+                <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.3em] opacity-40 font-medium" style={{ color: 'var(--text-color)' }}>
+                  {t('footer_available')}
+                </span>
+              </div>
+              <a href="mailto:merhaba@efe.design" className="block overflow-hidden">
+                <h2 className="glossy-text text-xl sm:text-2xl md:text-4xl tracking-[-0.01em] transition-transform duration-700 group-hover/cta:-translate-y-2">
+                  {t('footer_cta')}
+                </h2>
+                <div className="h-[1px] w-0 group-hover/cta:w-full transition-all duration-700 bg-[color:var(--border-color)] mt-3 sm:mt-4" />
+              </a>
+            </motion.div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 sm:gap-16 md:gap-8">
+          {/* Brand Info */}
+          <div className="md:col-span-5 space-y-4 sm:space-y-8">
+            <img
+              src="/logo/logo-light-text-svg.svg"
+              alt="efe. logo"
+              className="h-8 sm:h-10 w-auto footer-logo-dark"
+            />
+            <img
+              src="/logo/logo-dark-text-svg.svg"
+              alt="efe. logo"
+              className="h-8 sm:h-10 w-auto footer-logo-light"
+            />
+            <p className="max-w-xs opacity-30 text-xs sm:text-sm leading-relaxed font-light" style={{ color: 'var(--text-color)' }}>
+              {t('footer_desc')}
+            </p>
+          </div>
+          
+          {/* Links Grid */}
+          <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12">
+            <div className="space-y-4 sm:space-y-6">
+              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_explore')}</h4>
+              <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
+                {[t('footer_link_services'), t('footer_link_gallery'), t('footer_link_about')].map(link => (
+                  <li key={link}>
+                    <a href={`#${link}`} className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="space-y-4 sm:space-y-6">
+              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_social')}</h4>
+              <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
+                {["instagram", "behance", "linkedin"].map(link => (
+                  <li key={link}>
+                    <a href="#" className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block">
+                      {link}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-4 sm:space-y-6 col-span-2 md:col-span-1">
+              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_location')}</h4>
+              <div className="space-y-1">
+                <p className="text-[12px] sm:text-[13px] opacity-40">{t('footer_location_city')}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {/* Bottom Bar */}
+        <div className="mt-16 sm:mt-32 pt-8 sm:pt-12 border-t flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] opacity-20 uppercase font-medium" style={{ borderColor: 'var(--border-color)' }}>
+          <div className="flex gap-4 sm:gap-8 flex-wrap justify-center">
+            <span>{t('footer_copyright')}</span>
+            <span className="hidden md:inline">—</span>
+            <span>{t('footer_rights')}</span>
+          </div>
+          <div className="flex gap-4 sm:gap-8">
+            <a href="#" className="hover:opacity-100 transition-opacity">{t('footer_privacy')}</a>
+            <a href="#" className="hover:opacity-100 transition-opacity">{t('footer_cookies')}</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

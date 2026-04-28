@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod -R u+w \"/Users/berkekacmaz/Desktop/Portfolyo Site\")",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(chmod +x \"/Users/berkekacmaz/Desktop/Portfolyo Site/node_modules/.bin/\"*)",
+      "Bash(xattr -dr com.apple.quarantine \"/Users/berkekacmaz/Desktop/Portfolyo Site/node_modules\")",
+      "Bash(sips -Z 96 -s format png profile_minimal.png --out favicon.png)"
+    ]
+  }
+}

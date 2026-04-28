@@ -1,0 +1,282 @@
+import { useState, useEffect, Suspense } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
+import { Sun, Moon, Globe } from 'lucide-react';
+import Lenis from 'lenis';
+import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
+
+import { useI18n } from './i18n';
+
+import HomePage from './routes/HomePage';
+import ProjectDetailRoute from './routes/ProjectDetailRoute';
+import Visuals3DRoute from './routes/Visuals3DRoute';
+import ServicesRoute from './routes/ServicesRoute';
+import ServiceDetailRoute from './routes/ServiceDetailRoute';
+import GalleryRoute from './routes/GalleryRoute';
+import AboutRoute from './routes/AboutRoute';
+
+function RouteFallback() {
+  return (
+    <div
+      className="fixed inset-0 flex items-center justify-center pointer-events-none z-[200]"
+      style={{ backgroundColor: 'var(--bg-color)' }}
+    >
+      <div className="w-8 h-8 border-2 border-current border-t-transparent rounded-full animate-spin opacity-40" />
+    </div>
+  );
+}
+
+function NotFoundRoute() {
+  return (
+    <div
+      className="min-h-screen flex flex-col items-center justify-center text-center px-6"
+      style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
+    >
+      <h1 className="text-3xl sm:text-5xl font-light tracking-tight mb-4">404</h1>
+      <p className="text-sm opacity-50 mb-8">Sayfa bulunamadı.</p>
+      <Link
+        to="/"
+        className="px-8 py-4 rounded-full border text-[10px] uppercase tracking-[0.3em]"
+        style={{ borderColor: 'var(--border-color)' }}
+      >
+        Anasayfa
+      </Link>
+    </div>
+  );
+}
+
+export default function App() {
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const { scrollY } = useScroll();
+  const { lang, setLang, t } = useI18n();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Lenis smooth scrolling — mobilde ve reduced-motion'da devre dışı (native scroll'a düşer)
+  useEffect(() => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (reducedMotion || isTouch) return;
+
+    const lenis = new Lenis({
+      duration: 0.9,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      orientation: 'vertical',
+      gestureOrientation: 'vertical',
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 2,
+      infinite: false,
+    });
+
+    let rafId = 0;
+    function raf(time: number) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    (window as any).lenis = lenis;
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      delete (window as any).lenis;
+      lenis.destroy();
+    };
+  }, []);
+
+  // Route değişince başa kaydır (hash yoksa)
+  useEffect(() => {
+    if (location.hash) return;
+    const lenis = (window as any).lenis;
+    if (lenis) {
+      lenis.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location.pathname]);
+
+  const headerOpacity = useTransform(scrollY, [0, 150], [1, 0]);
+  const headerPointerEvents = useTransform(scrollY, (value) => (value > 10 ? 'none' : 'auto'));
+
+  useEffect(() => {
+    document.body.className = theme === 'light' ? 'light-theme' : '';
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  const toggleLang = () => setLang(lang === 'tr' ? 'en' : 'tr');
+
+  const navItems = [
+    { name: t('nav_projects'), to: '/#projeler' },
+    { name: t('nav_services'), to: '/services' },
+    { name: t('nav_gallery'), to: '/gallery' },
+    { name: t('nav_about'), to: '/about' },
+    { name: t('nav_contact'), to: '/#iletisim' },
+  ];
+
+  return (
+    <div className="relative w-full transition-colors duration-500">
+      {/* Top-Right Controls */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 z-50 flex items-center gap-2 sm:gap-3"
+      >
+        <motion.button
+          onClick={toggleLang}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          aria-label="Toggle language"
+          className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center gap-1.5"
+          style={{
+            borderColor: 'var(--border-color)',
+            color: 'var(--text-color)',
+            backgroundColor: 'var(--glass-bg)',
+          }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={lang}
+              initial={{ y: 10, opacity: 0, rotate: -45 }}
+              animate={{ y: 0, opacity: 1, rotate: 0 }}
+              exit={{ y: -10, opacity: 0, rotate: 45 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+              className="flex items-center gap-1.5"
+            >
+              <Globe size={16} strokeWidth={2.5} />
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">
+                {lang === 'tr' ? 'EN' : 'TR'}
+              </span>
+            </motion.div>
+          </AnimatePresence>
+        </motion.button>
+
+        <motion.button
+          onClick={toggleTheme}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          aria-label="Toggle theme"
+          className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center"
+          style={{
+            borderColor: 'var(--border-color)',
+            color: 'var(--text-color)',
+            backgroundColor: 'var(--glass-bg)',
+          }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={theme}
+              initial={{ y: 10, opacity: 0, rotate: -45 }}
+              animate={{ y: 0, opacity: 1, rotate: 0 }}
+              exit={{ y: -10, opacity: 0, rotate: 45 }}
+              transition={{ duration: 0.3, ease: 'easeInOut' }}
+            >
+              {theme === 'dark' ? <Sun size={18} strokeWidth={2.5} /> : <Moon size={18} strokeWidth={2.5} />}
+            </motion.div>
+          </AnimatePresence>
+        </motion.button>
+      </motion.div>
+
+      {/* Logo — sadece anasayfada (detay sayfalarında back butonuyla çakışmasın) */}
+      {location.pathname === '/' && (
+        <motion.div
+          initial={{ x: -20, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
+          style={{ opacity: headerOpacity, pointerEvents: headerPointerEvents as any }}
+          className="fixed top-5 left-4 sm:top-8 sm:left-6 md:top-10 md:left-12 z-[90] hidden md:block"
+        >
+          <Link
+            to="/"
+            className="cursor-pointer block"
+          >
+            <img
+              src={theme === 'dark' ? '/logo/logo-light-svg.svg' : '/logo/logo-dark-svg.svg'}
+              alt="efe. logo"
+              className="h-10 sm:h-12 md:h-14 w-auto transition-all duration-500"
+            />
+          </Link>
+        </motion.div>
+      )}
+
+      {/* Floating Glass Capsule Header */}
+      <header className="fixed top-4 sm:top-6 md:top-8 left-1/2 -translate-x-1/2 z-[80] w-[calc(100%-6rem)] sm:w-[calc(100%-3rem)] md:w-auto max-w-[600px]">
+        <motion.div
+          initial={{ y: -20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+          className="flex items-center justify-center px-4 sm:px-6 md:px-16 lg:px-24 py-2.5 sm:py-3 md:py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
+          style={{
+            backgroundColor: 'var(--glass-bg)',
+            backdropFilter: 'blur(30px)',
+            border: '1px solid var(--glass-stroke)',
+          }}
+        >
+          <nav className="flex items-center justify-center gap-3 sm:gap-6 md:gap-12 lg:gap-16 flex-nowrap w-full">
+            {navItems.map((item) => (
+              <motion.button
+                key={item.to}
+                onClick={() => {
+                  if (item.to.startsWith('/#')) {
+                    if (location.pathname !== '/') {
+                      navigate(item.to);
+                    } else {
+                      // zaten home'dayız, sadece scroll
+                      const hash = item.to.slice(2);
+                      const el = document.getElementById(hash);
+                      const lenis = (window as any).lenis;
+                      if (hash === 'projeler') {
+                        if (lenis) {
+                          lenis.scrollTo(window.innerHeight, {
+                            duration: 2.5,
+                            offset: 0,
+                            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                          });
+                        } else if (el) {
+                          el.scrollIntoView({ behavior: 'smooth' });
+                        }
+                      } else if (hash === 'iletisim') {
+                        document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
+                      } else if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                      }
+                    }
+                  } else {
+                    navigate(item.to);
+                  }
+                }}
+                whileHover={{
+                  scale: 1.1,
+                  filter: 'brightness(1.3) drop-shadow(0 0 10px var(--glow-color))',
+                }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="glossy-text text-[11px] sm:text-[13px] md:text-base tracking-[0.04em] font-semibold block whitespace-nowrap bg-transparent border-none cursor-pointer"
+                style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}
+              >
+                {item.name}
+              </motion.button>
+            ))}
+          </nav>
+        </motion.div>
+      </header>
+
+      <Suspense fallback={<RouteFallback />}>
+        <AnimatePresence mode="wait">
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/work/:slug" element={<ProjectDetailRoute />} />
+            <Route path="/work/:slug/visuals" element={<Visuals3DRoute />} />
+            <Route path="/services" element={<ServicesRoute />} />
+            <Route path="/services/:slug" element={<ServiceDetailRoute />} />
+            <Route path="/gallery" element={<GalleryRoute />} />
+            <Route path="/about" element={<AboutRoute />} />
+            <Route path="*" element={<NotFoundRoute />} />
+          </Routes>
+        </AnimatePresence>
+      </Suspense>
+    </div>
+  );
+}

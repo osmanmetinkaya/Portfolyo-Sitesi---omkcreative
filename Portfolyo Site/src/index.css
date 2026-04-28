@@ -1,0 +1,273 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@100,200,300,400,500,700,800,900&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=trap@100,200,300,400,500,600,700,800,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-trap: "Trap", sans-serif;
+}
+
+/* Dark Theme (default): Primary #28396c, Secondary #f0ffc2 */
+:root {
+  --bg-color: #28396c;
+  --text-color: #f0ffc2;
+  --accent-color: #f0ffc2;
+  --border-color: rgba(240, 255, 194, 0.12);
+  --glass-bg: rgba(240, 255, 194, 0.04);
+  --glass-stroke: rgba(240, 255, 194, 0.10);
+  --project-hover: rgba(240, 255, 194, 0.10);
+  --shimmer-soft: rgba(240, 255, 194, 0.08);
+  --shimmer-mid: rgba(240, 255, 194, 0.15);
+  --shimmer-peak: rgba(240, 255, 194, 0.25);
+  --shimmer-accent-cool: rgba(200, 230, 160, 0.18);
+  --shimmer-accent-warm: rgba(255, 255, 200, 0.18);
+  --shimmer-glow-strong: rgba(240, 255, 194, 0.12);
+  --shimmer-glow-soft: rgba(240, 255, 194, 0.05);
+  --glass-inset-top: rgba(240, 255, 194, 0.08);
+  --glass-inset-bottom: rgba(240, 255, 194, 0.03);
+  --glass-shadow: rgba(0, 0, 0, 0.25);
+  /* Dynamic overlay & glow colors */
+  --overlay-soft: rgba(240, 255, 194, 0.03);
+  --overlay-mid: rgba(240, 255, 194, 0.06);
+  --overlay-line: rgba(240, 255, 194, 0.10);
+  --overlay-heavy: rgba(0, 0, 0, 0.80);
+  --overlay-gradient-from: rgba(0, 0, 0, 0.80);
+  --overlay-gradient-mid: rgba(0, 0, 0, 0.40);
+  --glow-color: rgba(240, 255, 194, 0.6);
+  --glow-blob: rgba(240, 255, 194, 0.02);
+  --btn-hover-bg: #f0ffc2;
+  --btn-hover-text: #28396c;
+  --border-subtle: rgba(240, 255, 194, 0.05);
+  --border-faint: rgba(240, 255, 194, 0.10);
+  --gradient-hero-from: #f0ffc2;
+  --gradient-hero-mid: rgba(240, 255, 194, 0.60);
+  --gradient-hero-faint: rgba(240, 255, 194, 0.30);
+  --gradient-hero-ghost: rgba(240, 255, 194, 0.10);
+  --scroll-indicator: rgba(240, 255, 194, 0.50);
+}
+
+/* Light Theme: Primary #f0ffc2, Secondary #28396c */
+.light-theme {
+  --bg-color: #f0ffc2;
+  --text-color: #28396c;
+  --accent-color: #28396c;
+  --border-color: rgba(40, 57, 108, 0.12);
+  --glass-bg: rgba(40, 57, 108, 0.04);
+  --glass-stroke: rgba(40, 57, 108, 0.10);
+  --project-hover: rgba(40, 57, 108, 0.08);
+  --shimmer-soft: rgba(40, 57, 108, 0.06);
+  --shimmer-mid: rgba(40, 57, 108, 0.10);
+  --shimmer-peak: rgba(40, 57, 108, 0.16);
+  --shimmer-accent-cool: rgba(30, 50, 100, 0.10);
+  --shimmer-accent-warm: rgba(60, 80, 130, 0.10);
+  --shimmer-glow-strong: rgba(40, 57, 108, 0.08);
+  --shimmer-glow-soft: rgba(40, 57, 108, 0.03);
+  --glass-inset-top: rgba(240, 255, 194, 0.30);
+  --glass-inset-bottom: rgba(240, 255, 194, 0.10);
+  --glass-shadow: rgba(40, 57, 108, 0.08);
+  /* Dynamic overlay & glow colors */
+  --overlay-soft: rgba(40, 57, 108, 0.03);
+  --overlay-mid: rgba(40, 57, 108, 0.06);
+  --overlay-line: rgba(40, 57, 108, 0.10);
+  --overlay-heavy: rgba(40, 57, 108, 0.80);
+  --overlay-gradient-from: rgba(40, 57, 108, 0.80);
+  --overlay-gradient-mid: rgba(40, 57, 108, 0.40);
+  --glow-color: rgba(40, 57, 108, 0.6);
+  --glow-blob: rgba(40, 57, 108, 0.02);
+  --btn-hover-bg: #28396c;
+  --btn-hover-text: #f0ffc2;
+  --border-subtle: rgba(40, 57, 108, 0.05);
+  --border-faint: rgba(40, 57, 108, 0.10);
+  --gradient-hero-from: #28396c;
+  --gradient-hero-mid: rgba(40, 57, 108, 0.60);
+  --gradient-hero-faint: rgba(40, 57, 108, 0.30);
+  --gradient-hero-ghost: rgba(40, 57, 108, 0.10);
+  --scroll-indicator: rgba(40, 57, 108, 0.50);
+}
+
+/* Footer logo visibility: show correct variant per theme */
+.footer-logo-dark { display: block; }
+.footer-logo-light { display: none; }
+.light-theme .footer-logo-dark { display: none; }
+.light-theme .footer-logo-light { display: block; }
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-preserve {
+    text-transform: none !important;
+  }
+}
+
+@layer base {
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    @apply font-sans;
+    min-height: 200vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-weight: 400;
+    text-transform: lowercase;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .glossy-text {
+    background: linear-gradient(180deg, var(--text-color) 0%, var(--text-color) 45%, var(--accent-color) 50%, var(--text-color) 55%, var(--text-color) 100%);
+    background-size: 100% 200%;
+    background-position: 0% 0%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    font-weight: 900;
+    text-transform: lowercase;
+    display: inline-block;
+    letter-spacing: -0.02em;
+    transition: background-position 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group\/item:hover .glossy-text {
+    background-position: 0% 100%;
+  }
+
+  .liquid-glass {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Layer 1: Radial glow backdrop that follows the center */
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(
+      ellipse 80% 120% at 30% 50%,
+      var(--shimmer-glow-strong) 0%,
+      var(--shimmer-glow-soft) 40%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 1;
+    filter: blur(20px);
+  }
+
+  /* Layer 2: Prismatic shimmer sweep */
+  .liquid-glass::after {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -120%;
+    width: 70%;
+    height: 120%;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      var(--shimmer-soft) 20%,
+      var(--shimmer-mid) 35%,
+      var(--shimmer-accent-cool) 45%,
+      var(--shimmer-peak) 50%,
+      var(--shimmer-accent-warm) 55%,
+      var(--shimmer-mid) 65%,
+      var(--shimmer-soft) 80%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 2;
+    transform: skewX(-8deg);
+  }
+
+  .group\/item:hover .liquid-glass::before {
+    opacity: 1;
+  }
+
+  .group\/item:hover .liquid-glass::after {
+    opacity: 1;
+    animation: liquid-shimmer 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes liquid-shimmer {
+    0% {
+      left: -120%;
+    }
+    100% {
+      left: 140%;
+    }
+  }
+
+  /* Marquee — JS thread'i yormamak için pure CSS, GPU compositor'a düşer */
+  .marquee-track {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 0.25rem;
+    width: max-content;
+    will-change: transform;
+  }
+  @media (min-width: 640px) {
+    .marquee-track {
+      gap: 0.75rem;
+      padding: 0 0.375rem;
+    }
+  }
+  .marquee-ltr {
+    animation: marquee-ltr 42s linear infinite;
+  }
+  .marquee-rtl {
+    animation: marquee-rtl 56s linear infinite;
+  }
+  @keyframes marquee-ltr {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes marquee-rtl {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-ltr, .marquee-rtl {
+      animation: none;
+    }
+  }
+}

@@ -1,0 +1,328 @@
+import { createContext, useContext, useState, ReactNode } from 'react';
+
+export type Language = 'tr' | 'en';
+
+const translations = {
+  tr: {
+    // Navigation
+    nav_projects: 'projeler',
+    nav_services: 'hizmetler',
+    nav_gallery: 'galeri',
+    nav_about: 'ben kimim',
+    nav_contact: 'iletişim',
+
+    // Hero
+    hero_phrase_1_line1: 'yaratıcı',
+    hero_phrase_1_line2: 'deneyim.',
+    hero_phrase_2_line1: 'sınırsız',
+    hero_phrase_2_line2: 'formlar.',
+    hero_phrase_3_line1: 'kreatif',
+    hero_phrase_3_line2: 'sahneler.',
+    hero_tagline: 'estetik, teknoloji ve duyguların buluşma noktası.',
+    hero_cta: 'projeleri keşfet',
+
+    // Projects
+    projects_heading: 'çalışmalar',
+    project_label: 'proje',
+    project_3d_label: '3d görseller',
+
+    // Per-project data
+    project_1_title: 'Skoda Zamanı',
+    project_1_date: '2-7 şubat 2025',
+    project_1_location: 'Maxx Royal Belek Golf Resort',
+    project_2_title: 'Proje 2',
+    project_2_date: 'nisan 2024',
+    project_2_location: '',
+    project_3_title: 'Proje 3',
+    project_3_date: 'nisan 2024',
+    project_3_location: '',
+    project_4_title: 'Proje 4',
+    project_4_date: 'nisan 2024',
+    project_4_location: '',
+    project_5_title: 'Proje 5',
+    project_5_date: 'nisan 2024',
+    project_5_location: '',
+    project_6_title: 'Proje 6',
+    project_6_date: 'nisan 2024',
+    project_6_location: '',
+    project_7_title: 'Proje 7',
+    project_7_date: 'nisan 2024',
+    project_7_location: '',
+    project_8_title: 'Proje 8',
+    project_8_date: 'nisan 2024',
+    project_8_location: '',
+    project_9_title: 'Proje 9',
+    project_9_date: 'nisan 2024',
+    project_9_location: '',
+    project_10_title: 'Proje 10',
+    project_10_date: 'nisan 2024',
+    project_10_location: '',
+    project_detail_label: 'proje',
+    project_digital_exp: 'dijital deneyim & 3D sanat',
+    project_story_title: 'hikaye',
+    project_story_text: 'bu yolculuk, sadece bir tasarım süreci değil; bir fikrin somutlaşma hikayesidir. her aşamada, kullanıcı ile kurulan bağın derinliğini artırmayı amaçladık.',
+    project_role_title: 'rol',
+    project_role_desc: 'sanat yönetimi, arayüz tasarımı, geliştirme',
+    project_tech_title: 'teknolojiler',
+    project_main_desc: 'bu proje, dijital dünyada estetik ve fonksiyonun sınırlarını zorlayan bir deneyim olarak tasarlandı. her piksel, kullanıcının atmosferi hissetmesi için özenle yerleştirildi.',
+    project_vision_title: 'vizyon ve uygulama.',
+    project_vision_text: 'tasarım sürecinde odak noktamız, markanın değerlerini en saf haliyle yansıtmaktı. minimalizm ve brütalizm arasındaki dengeyi kurarak, kalıcı bir iz bırakmayı hedefledik.',
+    project_gallery: 'galeri',
+
+    // Atmospheric quote
+    atmospheric_quote: 'bir görüntünün sınırlarından çıkıp, bir atmosferin hacmine dahil olun.',
+
+    // Services
+    services_title: 'hizmetlerimiz',
+    services_heading: 'yaratıcı çözümler.',
+    services_back: 'geri dön',
+    services_label: 'hizmetler',
+    services_detail_btn: 'detayları incele',
+    services_cta_title: 'hayalinizdeki projeyi',
+    services_cta_title2: 'birlikte hayata geçirelim.',
+    services_cta_btn: 'iletişime geçin',
+    service_1_title: '3d modelleme',
+    service_1_desc: 'ürünleriniz ve fikirleriniz için yüksek detaylı, fotogerçekçi 3d modeller üretiyoruz. endüstriyel tasarımdan dijital varlıklara kadar geniş bir yelpazede çözüm sunuyoruz.',
+    service_2_title: '3d alan tasarımı',
+    service_2_desc: 'iç mekan ve sergileme alanları için atmosferik 3d görselleştirmeler. ışık, doku ve derinlik ile mekanın ruhunu dijital dünyada canlandırıyoruz.',
+    service_3_title: 'grafik tasarım',
+    service_3_desc: 'marka kimliği, tipografi ve dijital medya için modern görsel diller. minimalist ve brütalist yaklaşımlarla akılda kalıcı tasarımlar oluşturuyoruz.',
+    service_4_title: 'konsept tasarım',
+    service_4_desc: 'henüz fikir aşamasındaki projeleriniz için görsel hikaye anlatımı. projenizin vizyonunu somutlaştıran ilk adımları birlikte atıyoruz.',
+
+    // Service Detail
+    service_detail_back: 'hizmetlere dön',
+    service_detail_label: 'hizmet detayları',
+    service_detail_1_subtitle: 'endüstriyel tasarımdan dijital varlıklara',
+    service_detail_1_desc: 'yarı iletken kalitesinde, poligon limitlerini en verimli şekilde kullanan yüksek çözünürlüklü 3d modellemeler üretiyoruz. katı gövde prototiplerinden yaratıcı figürlere uzanan eşsiz bir vizyon.',
+    service_detail_2_subtitle: 'atmosferik mekan görselleştirme',
+    service_detail_2_desc: 'mimari ve yaratıcı alanların sanal gerçeklik boyutunda inşası. ışık ve doku haritalandırmalarıyla mekanların ruhunu ekrana hapsediyoruz.',
+    service_detail_3_subtitle: 'modern görsel iletişim',
+    service_detail_3_desc: 'markalar için akılda kalıcı, minimal ve teknoloji odaklı kurumsal kimlik inşası. estetik ve fonksiyonelliği harmanlayan cesur tipografi.',
+    service_detail_4_subtitle: 'görsel hikaye anlatımı',
+    service_detail_4_desc: 'henüz kelimelere dökülmemiş, kavramsal fikirleri dijital gerçekliğe dönüştüren başlangıç skeçleri ve tam teşekküllü sahne kurguları.',
+    service_detail_references: 'örnek referanslar',
+    service_detail_work: 'çalışma',
+
+    // Gallery
+    gallery_title: 'görsel arşiv',
+    gallery_heading: 'estetik seçki.',
+    gallery_back: 'geri dön',
+    gallery_label: 'galeri',
+
+    // About Me
+    about_label: '/ hikayem',
+    about_heading_1: 'sınırları',
+    about_heading_2: 'kaldır.',
+    about_text_1: 'bir 3d tasarımcısı olarak, boşluğu deneyimin atmosferi ile dolduruyorum. ışık, form ve hacmi kullanarak dijital evrende yaşayan deneyimler kurguluyor; sadece bir sahne değil, unutulmaz bir duyusal yolculuk tasarlıyorum. bakışların ötesindeki derinliği keşfetmeniz için buradayım.',
+    about_text_2: 'eğitim hayatıma liseye kadar Denizli\'de devam edip, İstanbul\'da Maltepe Üniversitesi - Görsel İletişim Tasarımı (tam burslu) bölümünde tamamladım. mevcut olarak İstanbul\'da ikamet ediyorum.',
+    about_explore: 'projeleri incele',
+    about_back: 'geri dön',
+
+    // Footer
+    footer_available: 'yeni projeler için müsait',
+    footer_cta: 'birlikte çalışalım.',
+    footer_desc: 'dijital dünyada estetik ve fonksiyonu bir araya getirerek benzersiz deneyimler tasarlıyorum. her pikselde bir hikaye, her etkileşimde bir duygu.',
+    footer_explore: 'keşfet',
+    footer_link_services: 'hizmetler',
+    footer_link_gallery: 'galeri',
+    footer_link_about: 'ben kimim',
+    footer_social: 'sosyal',
+    footer_location: 'lokasyon',
+    footer_location_city: 'istanbul, tr',
+    footer_copyright: '© 2025 efe design studio',
+    footer_rights: 'tüm hakları saklıdır',
+    footer_privacy: 'gizlilik politikası',
+    footer_cookies: 'çerezler',
+
+    // 3D Visuals Page
+    visuals3d_back: 'projeler',
+    visuals3d_project_label: 'proje',
+    visuals3d_suffix: 'eki',
+    visuals3d_line1: 'deneyimin',
+    visuals3d_line2: '3 boyutlu',
+    visuals3d_line3: 'hali',
+    visuals3d_scroll: 'aşağıya kaydırın',
+    visuals3d_view_label: 'mevcut görünüm',
+    visuals3d_view_title: 'eş zamanlı render',
+    visuals3d_controls_label: 'kontroller',
+    visuals3d_controls_desc: 'fareniz ile basılı tutup çevirin',
+  },
+  en: {
+    // Navigation
+    nav_projects: 'projects',
+    nav_services: 'services',
+    nav_gallery: 'gallery',
+    nav_about: 'about me',
+    nav_contact: 'contact',
+
+    // Hero
+    hero_phrase_1_line1: 'creative',
+    hero_phrase_1_line2: 'experience.',
+    hero_phrase_2_line1: 'limitless',
+    hero_phrase_2_line2: 'forms.',
+    hero_phrase_3_line1: 'creative',
+    hero_phrase_3_line2: 'scenes.',
+    hero_tagline: 'where aesthetics, technology and emotions meet.',
+    hero_cta: 'explore projects',
+
+    // Projects
+    projects_heading: 'works',
+    project_label: 'project',
+    project_3d_label: '3d visuals',
+
+    // Per-project data
+    project_1_title: 'Skoda Zamanı',
+    project_1_date: 'feb 2-7, 2025',
+    project_1_location: 'Maxx Royal Belek Golf Resort',
+    project_2_title: 'Project 2',
+    project_2_date: 'april 2024',
+    project_2_location: '',
+    project_3_title: 'Project 3',
+    project_3_date: 'april 2024',
+    project_3_location: '',
+    project_4_title: 'Project 4',
+    project_4_date: 'april 2024',
+    project_4_location: '',
+    project_5_title: 'Project 5',
+    project_5_date: 'april 2024',
+    project_5_location: '',
+    project_6_title: 'Project 6',
+    project_6_date: 'april 2024',
+    project_6_location: '',
+    project_7_title: 'Project 7',
+    project_7_date: 'april 2024',
+    project_7_location: '',
+    project_8_title: 'Project 8',
+    project_8_date: 'april 2024',
+    project_8_location: '',
+    project_9_title: 'Project 9',
+    project_9_date: 'april 2024',
+    project_9_location: '',
+    project_10_title: 'Project 10',
+    project_10_date: 'april 2024',
+    project_10_location: '',
+    project_detail_label: 'project',
+    project_digital_exp: 'digital experience & 3d art',
+    project_story_title: 'story',
+    project_story_text: 'this journey is not just a design process; it is the story of an idea taking shape. at every stage, we aimed to deepen the connection established with the user.',
+    project_role_title: 'role',
+    project_role_desc: 'art direction, ui design, development',
+    project_tech_title: 'technologies',
+    project_main_desc: 'this project was designed as an experience that pushes the boundaries of aesthetics and function in the digital world. every pixel was carefully placed for the user to feel the atmosphere.',
+    project_vision_title: 'vision & execution.',
+    project_vision_text: 'our focus during the design process was to reflect the brand\'s values in their purest form. by balancing minimalism and brutalism, we aimed to leave a lasting impression.',
+    project_gallery: 'gallery',
+
+    // Atmospheric quote
+    atmospheric_quote: 'step beyond the boundaries of an image and immerse yourself in the volume of an atmosphere.',
+
+    // Services
+    services_title: 'our services',
+    services_heading: 'creative solutions.',
+    services_back: 'go back',
+    services_label: 'services',
+    services_detail_btn: 'view details',
+    services_cta_title: 'let\'s bring your dream',
+    services_cta_title2: 'project to life together.',
+    services_cta_btn: 'get in touch',
+    service_1_title: '3d modeling',
+    service_1_desc: 'we produce highly detailed, photorealistic 3d models for your products and ideas. we offer solutions across a wide range from industrial design to digital assets.',
+    service_2_title: '3d space design',
+    service_2_desc: 'atmospheric 3d visualizations for interior and exhibition spaces. we bring the soul of spaces to life in the digital world with light, texture and depth.',
+    service_3_title: 'graphic design',
+    service_3_desc: 'modern visual languages for brand identity, typography and digital media. we create memorable designs with minimalist and brutalist approaches.',
+    service_4_title: 'concept design',
+    service_4_desc: 'visual storytelling for your projects still in the ideation phase. we take the first steps together to materialize the vision of your project.',
+
+    // Service Detail
+    service_detail_back: 'back to services',
+    service_detail_label: 'service details',
+    service_detail_1_subtitle: 'from industrial design to digital assets',
+    service_detail_1_desc: 'we produce high-resolution 3d models that utilize polygon limits most efficiently at semiconductor quality. a unique vision spanning from solid body prototypes to creative figures.',
+    service_detail_2_subtitle: 'atmospheric space visualization',
+    service_detail_2_desc: 'construction of architectural and creative spaces in virtual reality dimension. we capture the soul of spaces on screen with light and texture mapping.',
+    service_detail_3_subtitle: 'modern visual communication',
+    service_detail_3_desc: 'building memorable, minimal and technology-focused corporate identity for brands. bold typography that blends aesthetics and functionality.',
+    service_detail_4_subtitle: 'visual storytelling',
+    service_detail_4_desc: 'initial sketches and full-fledged scene designs that transform conceptual ideas not yet put into words into digital reality.',
+    service_detail_references: 'example references',
+    service_detail_work: 'work',
+
+    // Gallery
+    gallery_title: 'visual archive',
+    gallery_heading: 'aesthetic selection.',
+    gallery_back: 'go back',
+    gallery_label: 'gallery',
+
+    // About Me
+    about_label: '/ my story',
+    about_heading_1: 'break',
+    about_heading_2: 'limits.',
+    about_text_1: 'as a 3d designer, I fill the void with the atmosphere of experience. using light, form and volume, I craft experiences that live in the digital universe; I design not just a scene, but an unforgettable sensory journey. I am here for you to discover the depth beyond the gaze.',
+    about_text_2: 'I continued my education in Denizli until high school, and completed it at Maltepe University - Visual Communication Design (full scholarship) department in Istanbul. I currently reside in Istanbul.',
+    about_explore: 'explore projects',
+    about_back: 'go back',
+
+    // Footer
+    footer_available: 'available for new projects',
+    footer_cta: 'let\'s work together.',
+    footer_desc: 'I design unique experiences by bringing aesthetics and function together in the digital world. a story in every pixel, an emotion in every interaction.',
+    footer_explore: 'explore',
+    footer_link_services: 'services',
+    footer_link_gallery: 'gallery',
+    footer_link_about: 'about me',
+    footer_social: 'social',
+    footer_location: 'location',
+    footer_location_city: 'istanbul, tr',
+    footer_copyright: '© 2025 efe design studio',
+    footer_rights: 'all rights reserved',
+    footer_privacy: 'privacy policy',
+    footer_cookies: 'cookies',
+
+    // 3D Visuals Page
+    visuals3d_back: 'projects',
+    visuals3d_project_label: 'project',
+    visuals3d_suffix: 'ext',
+    visuals3d_line1: 'experience',
+    visuals3d_line2: 'in 3',
+    visuals3d_line3: 'dimensions',
+    visuals3d_scroll: 'scroll down',
+    visuals3d_view_label: 'current view',
+    visuals3d_view_title: 'real-time render',
+    visuals3d_controls_label: 'controls',
+    visuals3d_controls_desc: 'click and drag to rotate',
+  }
+} as const;
+
+export type TranslationKey = keyof typeof translations.tr;
+
+interface I18nContextType {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  t: (key: TranslationKey) => string;
+}
+
+const I18nContext = createContext<I18nContextType>({
+  lang: 'tr',
+  setLang: () => {},
+  t: (key) => key,
+});
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLang] = useState<Language>('tr');
+
+  const t = (key: TranslationKey): string => {
+    return translations[lang][key] || translations.tr[key] || key;
+  };
+
+  return (
+    <I18nContext.Provider value={{ lang, setLang, t }}>
+      {children}
+    </I18nContext.Provider>
+  );
+}
+
+export function useI18n() {
+  return useContext(I18nContext);
+}

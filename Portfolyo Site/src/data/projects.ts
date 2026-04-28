@@ -1,0 +1,27 @@
+// Tek kaynak: id ↔ slug ↔ banner görseli ↔ i18n key referansı.
+// İçerik (başlık/tarih/lokasyon) hâlâ i18n.tsx'te (`project_${id}_title` vs.) — burada sadece eşleme.
+
+export interface ProjectMeta {
+  id: number;
+  slug: string;
+  cover: string;
+}
+
+export const projects: ProjectMeta[] = [
+  { id: 1,  slug: 'skoda-zamani',           cover: '/1000x200px/slider-1000x200pxskoda-7nsn.jpg' },
+  { id: 2,  slug: 'biox-nutrxn',            cover: '/1000x200px/slider-1000x200pxbiox-nutrxn1.jpg' },
+  { id: 3,  slug: 'mb-iy',                  cover: '/1000x200px/slider-1000x200pxmb-iy1.jpg' },
+  { id: 4,  slug: 'navee-sahne',            cover: '/1000x200px/slider-1000x200pxnavee-sahne.jpg' },
+  { id: 5,  slug: 'space-talks',            cover: '/1000x200px/slider-1000x200pxsapce-talks.jpg' },
+  { id: 6,  slug: 'skoda-trabzon',          cover: '/1000x200px/slider-1000x200pxskoda-trbzn.jpg' },
+  { id: 7,  slug: 'skoda-trabzon-2',        cover: '/1000x200px/slider-1000x200pxskoda-trbzn2.jpg' },
+  { id: 8,  slug: 'turkcell-5g',            cover: '/1000x200px/slider-1000x200pxtcell-5g.jpg' },
+  { id: 9,  slug: 'tcl-iffalcon',           cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },
+  { id: 10, slug: 'xiaomi-redmi-note-15',   cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
+];
+
+export const findProjectBySlug = (slug: string): ProjectMeta | undefined =>
+  projects.find((p) => p.slug === slug);
+
+export const findProjectById = (id: number): ProjectMeta | undefined =>
+  projects.find((p) => p.id === id);

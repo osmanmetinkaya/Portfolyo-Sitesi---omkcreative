@@ -1,6 +1,18 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 export type Language = 'tr' | 'en';
+
+const LANG_STORAGE_KEY = 'omk-lang';
+
+const readStoredLang = (): Language => {
+  if (typeof window === 'undefined') return 'tr';
+  try {
+    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (stored === 'tr' || stored === 'en') return stored;
+  } catch {}
+  const browser = typeof navigator !== 'undefined' ? navigator.language?.toLowerCase() : '';
+  return browser?.startsWith('tr') ? 'tr' : browser ? 'en' : 'tr';
+};
 
 const translations = {
   tr: {
@@ -310,7 +322,13 @@ const I18nContext = createContext<I18nContextType>({
 });
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>('tr');
+  const [lang, setLang] = useState<Language>(readStoredLang);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {}
+  }, [lang]);
 
   const t = (key: TranslationKey): string => {
     return translations[lang][key] || translations.tr[key] || key;

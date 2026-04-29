@@ -4,6 +4,7 @@
  */
 
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 import { useI18n } from "../i18n";
 
 interface FooterProps {
@@ -54,12 +55,13 @@ const Footer = ({ showCTA = true }: FooterProps) => {
           <div className="md:col-span-5 space-y-4 sm:space-y-8">
             <img
               src="/logo/logo-light-text-svg.svg"
-              alt="omk. logo"
+              alt="omk. design studio"
               className="h-32 sm:h-40 w-auto footer-logo-dark"
             />
             <img
               src="/logo/logo-dark-text-svg.svg"
-              alt="omk. logo"
+              alt=""
+              aria-hidden="true"
               className="h-32 sm:h-40 w-auto footer-logo-light"
             />
             <p className="max-w-xs opacity-30 text-xs sm:text-sm leading-relaxed font-light" style={{ color: 'var(--text-color)' }}>
@@ -72,11 +74,15 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             <div className="space-y-4 sm:space-y-6">
               <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_explore')}</h4>
               <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
-                {[t('footer_link_services'), t('footer_link_gallery'), t('footer_link_about')].map(link => (
-                  <li key={link}>
-                    <a href={`#${link}`} className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block">
-                      {link}
-                    </a>
+                {[
+                  { label: t('footer_link_services'), to: '/services' },
+                  { label: t('footer_link_gallery'), to: '/gallery' },
+                  { label: t('footer_link_about'), to: '/about' },
+                ].map(({ label, to }) => (
+                  <li key={to}>
+                    <Link to={to} className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block">
+                      {label}
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -121,8 +127,20 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             <span>{t('footer_rights')}</span>
           </div>
           <div className="flex gap-4 sm:gap-8">
-            <a href="#" className="hover:opacity-100 transition-opacity">{t('footer_privacy')}</a>
-            <a href="#" className="hover:opacity-100 transition-opacity">{t('footer_cookies')}</a>
+            <a
+              href="https://www.linkedin.com/in/osman-metin-kaya-73aaa2259"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-100 transition-opacity"
+            >
+              linkedin
+            </a>
+            <a
+              href="mailto:info@omkcreative.online"
+              className="hover:opacity-100 transition-opacity"
+            >
+              info@omkcreative.online
+            </a>
           </div>
         </div>
       </div>

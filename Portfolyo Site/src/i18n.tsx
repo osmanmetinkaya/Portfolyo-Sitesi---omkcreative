@@ -142,7 +142,7 @@ const translations = {
     footer_social: 'sosyal',
     footer_location: 'lokasyon',
     footer_location_city: 'istanbul, tr',
-    footer_copyright: '© 2025 efe design studio',
+    footer_copyright: '© 2025 omk. design studio',
     footer_rights: 'tüm hakları saklıdır',
     footer_privacy: 'gizlilik politikası',
     footer_cookies: 'çerezler',
@@ -150,7 +150,7 @@ const translations = {
     // 3D Visuals Page
     visuals3d_back: 'projeler',
     visuals3d_project_label: 'proje',
-    visuals3d_suffix: 'eki',
+    visuals3d_suffix: '· 3d görseller',
     visuals3d_line1: 'deneyimin',
     visuals3d_line2: '3 boyutlu',
     visuals3d_line3: 'hali',
@@ -159,6 +159,10 @@ const translations = {
     visuals3d_view_title: 'eş zamanlı render',
     visuals3d_controls_label: 'kontroller',
     visuals3d_controls_desc: 'fareniz ile basılı tutup çevirin',
+
+    // 404
+    not_found_message: 'sayfa bulunamadı.',
+    not_found_home: 'anasayfa',
   },
   en: {
     // Navigation
@@ -287,7 +291,7 @@ const translations = {
     footer_social: 'social',
     footer_location: 'location',
     footer_location_city: 'istanbul, tr',
-    footer_copyright: '© 2025 efe design studio',
+    footer_copyright: '© 2025 omk. design studio',
     footer_rights: 'all rights reserved',
     footer_privacy: 'privacy policy',
     footer_cookies: 'cookies',
@@ -295,7 +299,7 @@ const translations = {
     // 3D Visuals Page
     visuals3d_back: 'projects',
     visuals3d_project_label: 'project',
-    visuals3d_suffix: 'ext',
+    visuals3d_suffix: '· 3d views',
     visuals3d_line1: 'experience',
     visuals3d_line2: 'in 3',
     visuals3d_line3: 'dimensions',
@@ -304,6 +308,10 @@ const translations = {
     visuals3d_view_title: 'real-time render',
     visuals3d_controls_label: 'controls',
     visuals3d_controls_desc: 'click and drag to rotate',
+
+    // 404
+    not_found_message: 'page not found.',
+    not_found_home: 'home',
   }
 } as const;
 

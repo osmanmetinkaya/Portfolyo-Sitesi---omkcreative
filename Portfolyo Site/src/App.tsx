@@ -26,26 +26,44 @@ function RouteFallback() {
 }
 
 function NotFoundRoute() {
+  const { t } = useI18n();
   return (
     <div
       className="min-h-screen flex flex-col items-center justify-center text-center px-6"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       <h1 className="text-3xl sm:text-5xl font-light tracking-tight mb-4">404</h1>
-      <p className="text-sm opacity-50 mb-8">Sayfa bulunamadı.</p>
+      <p className="text-sm opacity-50 mb-8">{t('not_found_message')}</p>
       <Link
         to="/"
         className="px-8 py-4 rounded-full border text-[10px] uppercase tracking-[0.3em]"
         style={{ borderColor: 'var(--border-color)' }}
       >
-        Anasayfa
+        {t('not_found_home')}
       </Link>
     </div>
   );
 }
 
+const THEME_STORAGE_KEY = 'omk-theme';
+
+const readStoredTheme = (): 'dark' | 'light' => {
+  if (typeof window === 'undefined') return 'dark';
+  try {
+    const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') return stored;
+  } catch {}
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+};
+
 export default function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>(readStoredTheme);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {}
+  }, [theme]);
   const { scrollY } = useScroll();
   const { lang, setLang, t } = useI18n();
   const location = useLocation();
@@ -129,7 +147,7 @@ export default function App() {
           onClick={toggleLang}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Toggle language"
+          aria-label={lang === 'tr' ? 'Switch to English' : 'Türkçe diline geç'}
           className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center gap-1.5"
           style={{
             borderColor: 'var(--border-color)',
@@ -158,7 +176,7 @@ export default function App() {
           onClick={toggleTheme}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          aria-label="Toggle theme"
+          aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center"
           style={{
             borderColor: 'var(--border-color)',
@@ -195,7 +213,7 @@ export default function App() {
           >
             <img
               src={theme === 'dark' ? '/logo/logo-light-svg.svg' : '/logo/logo-dark-svg.svg'}
-              alt="omk. logo"
+              alt="omk. design studio — home"
               className="h-10 sm:h-12 md:h-14 w-auto transition-all duration-500"
             />
           </Link>

@@ -228,11 +228,13 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               <div className="relative group/gallery">
                 {/* Navigation Buttons - Hidden on small mobile */}
                 <button
+                  type="button"
+                  aria-label={t('project_gallery_prev')}
                   onClick={() => {
                     const el = document.getElementById('gallery-scroll');
                     if (el) el.scrollBy({ left: -400, behavior: 'smooth' });
                   }}
-                  className="absolute left-2 sm:left-4 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full border border-[color:var(--border-color)] bg-[color:var(--glass-bg)] backdrop-blur-md flex items-center justify-center hover:bg-[color:var(--text-color)] hover:text-[color:var(--bg-color)] transition-all duration-500 z-20 opacity-40 hover:opacity-100 hidden sm:flex"
+                  className="absolute left-2 sm:left-4 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full border border-[color:var(--border-color)] bg-[color:var(--glass-bg)] backdrop-blur-md flex items-center justify-center hover:bg-[color:var(--text-color)] hover:text-[color:var(--bg-color)] transition-all duration-500 z-20 opacity-40 hover:opacity-100"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -240,11 +242,13 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 </button>
 
                 <button
+                  type="button"
+                  aria-label={t('project_gallery_next')}
                   onClick={() => {
                     const el = document.getElementById('gallery-scroll');
                     if (el) el.scrollBy({ left: 400, behavior: 'smooth' });
                   }}
-                  className="absolute right-2 sm:right-4 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full border border-[color:var(--border-color)] bg-[color:var(--glass-bg)] backdrop-blur-md flex items-center justify-center hover:bg-[color:var(--text-color)] hover:text-[color:var(--bg-color)] transition-all duration-500 z-20 opacity-40 hover:opacity-100 hidden sm:flex"
+                  className="absolute right-2 sm:right-4 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 sm:w-14 sm:h-14 rounded-full border border-[color:var(--border-color)] bg-[color:var(--glass-bg)] backdrop-blur-md flex items-center justify-center hover:bg-[color:var(--text-color)] hover:text-[color:var(--bg-color)] transition-all duration-500 z-20 opacity-40 hover:opacity-100"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

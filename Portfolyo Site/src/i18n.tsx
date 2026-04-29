@@ -163,6 +163,14 @@ const translations = {
     // 404
     not_found_message: 'sayfa bulunamadı.',
     not_found_home: 'anasayfa',
+
+    // Project gallery a11y
+    project_gallery_prev: 'önceki görsel',
+    project_gallery_next: 'sonraki görsel',
+    project_3d_view: '3d görseli aç',
+
+    // SEO
+    seo_home_description: 'omk. — İstanbul merkezli bağımsız tasarım stüdyosu. 3D modelleme, mekan tasarımı, grafik ve konsept çalışmaları. Osman Metin Kaya tarafından kurgulanan görsel deneyimler.',
   },
   en: {
     // Navigation
@@ -312,6 +320,14 @@ const translations = {
     // 404
     not_found_message: 'page not found.',
     not_found_home: 'home',
+
+    // Project gallery a11y
+    project_gallery_prev: 'previous image',
+    project_gallery_next: 'next image',
+    project_3d_view: 'open 3d view',
+
+    // SEO
+    seo_home_description: 'omk. — Istanbul-based independent design studio. 3D modeling, spatial design, graphic and concept work by Osman Metin Kaya.',
   }
 } as const;
 

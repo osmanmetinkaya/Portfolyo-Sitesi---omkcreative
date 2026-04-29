@@ -11,6 +11,7 @@ export default function GalleryRoute() {
   useDocumentMeta({
     title: `${t('nav_gallery')} — omk.`,
     description: t('hero_tagline'),
+    ogImage: '/profile_minimal.png',
   });
   return <Gallery onBack={() => navigate(-1)} />;
 }

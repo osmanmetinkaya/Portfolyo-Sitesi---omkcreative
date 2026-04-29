@@ -127,27 +127,26 @@ Browser'da:
 
 ## Bilinen açıklar (öncelikli)
 
-Detay: `~/.claude/plans/projeyi-komple-bir-incele-shiny-dewdrop.md`
+Tamamlananlar: branding (omk.), domain (omkcreative.online), footer logo + sosyal linkler, lang & theme localStorage persist, footer link rotaları, 404 + ErrorBoundary i18n, aria-label + alt text, focus-visible stilleri, sitemap.xml + robots.txt, OG image route'ları.
 
-**P0** — hızlı temizlik
-- [ ] Footer logo boyutu kararı (h-8/h-10 vs h-32/h-40 — uncommitted main repo'da)
-- [ ] `index-1.html` (alakasız test dosyası, ana repo'da untracked) sil
-- [ ] Sosyal medya `href="#"` placeholder'ları gerçek URL'ler ile değiştir
+**Kalan açıklar (içerik gerektiriyor):**
 
-**P1** — yayına hazırlık
-- [ ] [src/components/ProjectDetail.tsx](src/components/ProjectDetail.tsx) — 10 projenin gerçek anlatıları (story / role / tech / vision)
-- [ ] [src/components/Gallery.tsx](src/components/Gallery.tsx) — picsum URL'lerini lokal görsellerle değiştir
-- [ ] Servis kartı görselleri (data/services.ts) — picsum yerine custom
+P1 — yayına hazırlık
+- [ ] Proje 2-10 gerçek başlık + tarih + lokasyon (i18n.tsx)
+- [ ] Proje detay metinleri (story / role / tech / vision) — 10 proje
+- [ ] [Gallery.tsx](src/components/Gallery.tsx) — 24 picsum URL'i lokal görsellerle değiştir (`/public/gallery/`)
+- [ ] [Services.tsx](src/components/Services.tsx) + [ServiceDetail.tsx](src/components/ServiceDetail.tsx) — picsum referans görselleri custom
+- [ ] [ProjectDetail.tsx](src/components/ProjectDetail.tsx) — proje hero + grid picsum'ları gerçek görsellerle
 
-**P2** — polish
-- [ ] SEO/OG meta — her route için `useDocumentMeta` ile title + description + OG image
+P2 — polish
 - [ ] CV/Resume PDF + About'tan link
 - [ ] Contact form (form lazım mı? mailto yeterli mi?)
+- [ ] Lighthouse + manuel a11y audit
+- [ ] img tag'lerine width/height (CLS azaltma)
 
-**P3** — ileri
+P3 — ileri
 - [ ] Visuals3D için gerçek `.glb` model dosyaları
-- [ ] Lighthouse + a11y audit
-- [ ] Lang state'i localStorage'a persist et
+- [ ] About page'den projelere navigation iyileştirmesi (hash bazlı yerine direkt scroll)
 
 ## Kullanıcı tercihleri
 
@@ -157,6 +156,7 @@ Detay: `~/.claude/plans/projeyi-komple-bir-incele-shiny-dewdrop.md`
 
 ## Git akışı
 
-- Tek bir başlangıç commit'i var (`Portfolyo Site` / 3752a8e). Granüler commit alışkanlığı kuralım.
-- Branch: `claude/sad-beaver-b40320` (worktree'de). Main → `main`.
-- Worktree'de çalışıyoruz: `.claude/worktrees/sad-beaver-b40320/`
+- Worktree branch: `claude/sad-beaver-b40320`. Main → `main`.
+- Vercel main branch'ten otomatik deploy alıyor.
+- Domain: [omkcreative.online](https://omkcreative.online). `.net` referansları kalmamalı.
+- Worktree path: `.claude/worktrees/sad-beaver-b40320/`

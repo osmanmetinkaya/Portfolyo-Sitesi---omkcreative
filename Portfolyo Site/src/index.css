@@ -148,6 +148,22 @@
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--text-color);
+    outline-offset: 3px;
+  }
 }
 
 @layer components {
@@ -252,10 +268,10 @@
     }
   }
   .marquee-ltr {
-    animation: marquee-ltr 42s linear infinite;
+    animation: marquee-ltr 28s linear infinite;
   }
   .marquee-rtl {
-    animation: marquee-rtl 56s linear infinite;
+    animation: marquee-rtl 32s linear infinite;
   }
   @keyframes marquee-ltr {
     from { transform: translateX(0); }

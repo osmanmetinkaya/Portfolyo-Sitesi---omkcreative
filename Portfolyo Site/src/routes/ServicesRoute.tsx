@@ -12,6 +12,7 @@ export default function ServicesRoute() {
   useDocumentMeta({
     title: `${t('services_heading')} — omk.`,
     description: t('service_1_desc'),
+    ogImage: '/profile_minimal.png',
   });
   return (
     <Services

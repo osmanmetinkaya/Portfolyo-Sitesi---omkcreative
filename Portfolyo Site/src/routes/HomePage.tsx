@@ -15,7 +15,7 @@ export default function HomePage() {
 
   useDocumentMeta({
     title: 'omk. — design studio',
-    description: t('hero_tagline'),
+    description: t('seo_home_description'),
     ogImage: '/profile_minimal.png',
   });
 

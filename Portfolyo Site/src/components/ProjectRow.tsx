@@ -77,10 +77,12 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ projectNum, onSelect, onSelect3
         
         <div className="flex items-center gap-3 sm:gap-6 flex-shrink-0 ml-2">
           <span className="hidden md:block text-[8px] tracking-[0.2em] uppercase opacity-10" style={{ color: 'var(--text-color)' }}>{t('project_3d_label')}</span>
-          <motion.div 
+          <motion.button
+            type="button"
+            aria-label={t('project_3d_view')}
             whileHover={{ scale: 1.1, backgroundColor: 'var(--btn-hover-bg)', color: 'var(--btn-hover-text)', borderColor: 'var(--btn-hover-bg)' }}
             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border flex items-center justify-center transition-all duration-500 cursor-pointer group/btn"
-            style={{ 
+            style={{
               borderColor: 'var(--border-color)',
               backgroundColor: 'transparent',
               color: 'var(--text-color)'
@@ -90,10 +92,10 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ projectNum, onSelect, onSelect3
               if (onSelect3D) onSelect3D(projectNum);
             }}
           >
-            <svg width="9" height="9" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg width="9" height="9" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
-          </motion.div>
+          </motion.button>
         </div>
       </div>
 

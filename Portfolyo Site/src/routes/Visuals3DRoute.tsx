@@ -14,7 +14,7 @@ export default function Visuals3DRoute() {
 
   if (!project) return <Navigate to="/" replace />;
 
-  const title = `${t(`project_${project.id}_title` as any)} — 3D — efe.`;
+  const title = `${t(`project_${project.id}_title` as any)} — 3D — omk.`;
   useDocumentMeta({ title, description: t('hero_tagline'), ogImage: project.cover });
 
   return <Visuals3DPage id={project.id} onBack={() => navigate(-1)} />;

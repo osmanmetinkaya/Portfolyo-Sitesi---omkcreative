@@ -9,7 +9,7 @@ export default function GalleryRoute() {
   const navigate = useNavigate();
   const { t } = useI18n();
   useDocumentMeta({
-    title: `${t('nav_gallery')} — efe.`,
+    title: `${t('nav_gallery')} — omk.`,
     description: t('hero_tagline'),
   });
   return <Gallery onBack={() => navigate(-1)} />;

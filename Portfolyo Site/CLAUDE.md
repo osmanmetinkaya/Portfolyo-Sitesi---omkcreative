@@ -1,10 +1,10 @@
-# CLAUDE.md — Portfolyo Site (efe. design studio)
+# CLAUDE.md — Portfolyo Site (omk. design studio)
 
 Bu dosya Claude Code için proje rehberi. Yeni oturum cold başladığında buradan yola çık.
 
 ## Proje
 
-Kişisel portföy sitesi: **efe. design studio** — 3D tasarımcısı (Maltepe Üni. Görsel İletişim Tasarımı) için bilingual (TR/EN) tek sayfa + alt route'lardan oluşan portfolyo.
+Kişisel portföy sitesi: **omk. design studio** — 3D tasarımcısı (Maltepe Üni. Görsel İletişim Tasarımı) için bilingual (TR/EN) tek sayfa + alt route'lardan oluşan portfolyo.
 
 ## Stack
 
@@ -106,7 +106,7 @@ Portfolyo Site/
 - Görseller `/public/` altında lokal dosyalar olarak bulunmalı
 - `picsum.photos`, `via.placeholder.com` gibi URL'ler **production'a çıkmamalı** — bunlar şu an galeri ve servis kartlarında geçici
 - TR ve EN metinleri tonal olarak benzer (kısa, sakin, "estetik + teknoloji + duygu" çizgisi)
-- Site sahibi: osman / efe. design studio. Email: `merhaba@efe.design`. Konum: Istanbul, TR
+- Site sahibi: osman / omk. design studio. Email: `info@omkcreative.net`. Konum: Istanbul, TR
 
 ## Test/doğrulama checklist
 

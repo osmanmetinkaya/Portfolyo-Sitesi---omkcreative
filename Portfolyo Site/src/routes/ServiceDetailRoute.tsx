@@ -17,7 +17,7 @@ export default function ServiceDetailRoute() {
   const titleKey = `service_${svc.index + 1}_title` as const;
   const descKey = `service_${svc.index + 1}_desc` as const;
   useDocumentMeta({
-    title: `${t(titleKey as any)} — efe.`,
+    title: `${t(titleKey as any)} — omk.`,
     description: t(descKey as any),
     ogType: 'article',
   });

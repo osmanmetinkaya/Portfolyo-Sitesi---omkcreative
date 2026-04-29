@@ -14,7 +14,7 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   useDocumentMeta({
-    title: 'efe. — design studio',
+    title: 'omk. — design studio',
     description: t('hero_tagline'),
     ogImage: '/profile_minimal.png',
   });

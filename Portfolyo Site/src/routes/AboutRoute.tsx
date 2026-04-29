@@ -9,7 +9,7 @@ export default function AboutRoute() {
   const navigate = useNavigate();
   const { t } = useI18n();
   useDocumentMeta({
-    title: `${t('nav_about')} — efe.`,
+    title: `${t('nav_about')} — omk.`,
     description: t('hero_tagline'),
     ogImage: '/profile_minimal.png',
   });

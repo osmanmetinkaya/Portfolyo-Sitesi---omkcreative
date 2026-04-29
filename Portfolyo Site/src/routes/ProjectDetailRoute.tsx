@@ -14,7 +14,7 @@ export default function ProjectDetailRoute() {
 
   if (!project) return <Navigate to="/" replace />;
 
-  const title = `${t(`project_${project.id}_title` as any)} — efe.`;
+  const title = `${t(`project_${project.id}_title` as any)} — omk.`;
   return (
     <>
       <DocumentMetaSetter

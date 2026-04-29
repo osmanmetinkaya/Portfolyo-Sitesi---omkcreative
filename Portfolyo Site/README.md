@@ -1,4 +1,4 @@
-# efe. — design studio portfolio
+# omk. — design studio portfolio
 
 React + Vite + Three.js portfolio site.
 

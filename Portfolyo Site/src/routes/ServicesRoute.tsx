@@ -10,7 +10,7 @@ export default function ServicesRoute() {
   const navigate = useNavigate();
   const { t } = useI18n();
   useDocumentMeta({
-    title: `${t('services_heading')} — efe.`,
+    title: `${t('services_heading')} — omk.`,
     description: t('service_1_desc'),
   });
   return (

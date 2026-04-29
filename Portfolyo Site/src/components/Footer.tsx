@@ -39,7 +39,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
                   {t('footer_available')}
                 </span>
               </div>
-              <a href="mailto:merhaba@efe.design" className="block overflow-hidden">
+              <a href="mailto:info@omkcreative.net" className="block overflow-hidden">
                 <h2 className="glossy-text text-xl sm:text-2xl md:text-4xl tracking-[-0.01em] transition-transform duration-700 group-hover/cta:-translate-y-2">
                   {t('footer_cta')}
                 </h2>
@@ -54,12 +54,12 @@ const Footer = ({ showCTA = true }: FooterProps) => {
           <div className="md:col-span-5 space-y-4 sm:space-y-8">
             <img
               src="/logo/logo-light-text-svg.svg"
-              alt="efe. logo"
+              alt="omk. logo"
               className="h-32 sm:h-40 w-auto footer-logo-dark"
             />
             <img
               src="/logo/logo-dark-text-svg.svg"
-              alt="efe. logo"
+              alt="omk. logo"
               className="h-32 sm:h-40 w-auto footer-logo-light"
             />
             <p className="max-w-xs opacity-30 text-xs sm:text-sm leading-relaxed font-light" style={{ color: 'var(--text-color)' }}>

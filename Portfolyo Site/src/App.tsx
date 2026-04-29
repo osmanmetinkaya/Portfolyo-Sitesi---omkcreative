@@ -195,7 +195,7 @@ export default function App() {
           >
             <img
               src={theme === 'dark' ? '/logo/logo-light-svg.svg' : '/logo/logo-dark-svg.svg'}
-              alt="efe. logo"
+              alt="omk. logo"
               className="h-10 sm:h-12 md:h-14 w-auto transition-all duration-500"
             />
           </Link>

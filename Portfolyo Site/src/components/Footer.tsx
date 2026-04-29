@@ -85,10 +85,19 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             <div className="space-y-4 sm:space-y-6">
               <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_social')}</h4>
               <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
-                {["instagram", "behance", "linkedin"].map(link => (
-                  <li key={link}>
-                    <a href="#" className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block">
-                      {link}
+                {[
+                  { label: "instagram", href: "https://www.instagram.com/ometinkayaa" },
+                  { label: "behance", href: "https://www.behance.net/osmanmetinkaya" },
+                  { label: "linkedin", href: "https://www.linkedin.com/in/osman-metin-kaya-73aaa2259" },
+                ].map(({ label, href }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="opacity-40 hover:opacity-100 transition-all duration-500 hover:translate-x-1 inline-block"
+                    >
+                      {label}
                     </a>
                   </li>
                 ))}

@@ -55,12 +55,12 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             <img
               src="/logo/logo-light-text-svg.svg"
               alt="efe. logo"
-              className="h-8 sm:h-10 w-auto footer-logo-dark"
+              className="h-32 sm:h-40 w-auto footer-logo-dark"
             />
             <img
               src="/logo/logo-dark-text-svg.svg"
               alt="efe. logo"
-              className="h-8 sm:h-10 w-auto footer-logo-light"
+              className="h-32 sm:h-40 w-auto footer-logo-light"
             />
             <p className="max-w-xs opacity-30 text-xs sm:text-sm leading-relaxed font-light" style={{ color: 'var(--text-color)' }}>
               {t('footer_desc')}

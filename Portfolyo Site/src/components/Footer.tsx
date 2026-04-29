@@ -39,7 +39,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
                   {t('footer_available')}
                 </span>
               </div>
-              <a href="mailto:info@omkcreative.net" className="block overflow-hidden">
+              <a href="mailto:info@omkcreative.online" className="block overflow-hidden">
                 <h2 className="glossy-text text-xl sm:text-2xl md:text-4xl tracking-[-0.01em] transition-transform duration-700 group-hover/cta:-translate-y-2">
                   {t('footer_cta')}
                 </h2>

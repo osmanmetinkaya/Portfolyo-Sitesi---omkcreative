@@ -106,7 +106,7 @@ Portfolyo Site/
 - Görseller `/public/` altında lokal dosyalar olarak bulunmalı
 - `picsum.photos`, `via.placeholder.com` gibi URL'ler **production'a çıkmamalı** — bunlar şu an galeri ve servis kartlarında geçici
 - TR ve EN metinleri tonal olarak benzer (kısa, sakin, "estetik + teknoloji + duygu" çizgisi)
-- Site sahibi: osman / omk. design studio. Email: `info@omkcreative.net`. Konum: Istanbul, TR
+- Site sahibi: osman / omk. design studio. Email: `info@omkcreative.online`. Konum: Istanbul, TR
 
 ## Test/doğrulama checklist
 

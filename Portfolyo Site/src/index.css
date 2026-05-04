@@ -164,6 +164,24 @@
     outline: 2px solid var(--text-color);
     outline-offset: 3px;
   }
+
+  /* Entry gate page-settle: HomePage wraps its content in .omk-gate-target.
+     While the gate is active that wrapper is dimmed + blurred; on reveal
+     it un-blurs in parallel with the radial mask animation. */
+  body.omk-gate-active .omk-gate-target {
+    filter: blur(14px) saturate(0.7);
+    transform: scale(1.04);
+    transform-origin: 50% 40%;
+    transition: none;
+    will-change: filter, transform;
+  }
+  body.omk-gate-revealing .omk-gate-target {
+    filter: blur(0) saturate(1);
+    transform: scale(1);
+    transition:
+      filter 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 
 @layer components {

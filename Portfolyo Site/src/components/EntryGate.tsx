@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   motion,
   AnimatePresence,
@@ -8,7 +8,7 @@ import {
 } from 'motion/react';
 import { useI18n } from '../i18n';
 
-const STORAGE_KEY = 'omk-entered';
+const STORAGE_KEY = 'omk-entered-v2';
 const TRACK_WIDTH = 280;
 const HANDLE_SIZE = 48;
 const DRAG_RANGE = TRACK_WIDTH - HANDLE_SIZE - 8; // 224
@@ -20,11 +20,12 @@ function initialPhase(): Phase {
   if (typeof window === 'undefined') return 'closed';
   try {
     if (window.sessionStorage.getItem(STORAGE_KEY) === '1') return 'closed';
+    if (new URLSearchParams(window.location.search).has('skip-gate')) return 'closed';
   } catch {}
   return 'idle';
 }
 
-export default function EntryGate({ children }: { children: ReactNode }) {
+export default function EntryGate() {
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialPhase);
 
@@ -50,13 +51,20 @@ export default function EntryGate({ children }: { children: ReactNode }) {
       `radial-gradient(circle at 50% 50%, transparent 0%, transparent ${r}%, black ${r + 8}%)`
   );
 
-  // Lock body scroll while gate is up
+  // While the gate is up: lock scroll + dim/blur the page beneath via body class
   useEffect(() => {
     if (phase === 'closed') return;
-    const prev = document.body.style.overflow;
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.classList.add('omk-gate-active');
+    if (phase === 'revealing') {
+      document.body.classList.remove('omk-gate-active');
+      document.body.classList.add('omk-gate-revealing');
+    }
     return () => {
-      document.body.style.overflow = prev;
+      document.body.style.overflow = prevOverflow;
+      document.body.classList.remove('omk-gate-active');
+      document.body.classList.remove('omk-gate-revealing');
     };
   }, [phase]);
 
@@ -95,25 +103,8 @@ export default function EntryGate({ children }: { children: ReactNode }) {
     else animate(x, 0, { type: 'spring', stiffness: 320, damping: 24 });
   };
 
-  const dim = phase === 'idle' || phase === 'unlocking';
-
   return (
-    <>
-      {/* Page content — blurred & slightly zoomed while gate is up,
-          then settles in parallel with the radial reveal */}
-      <motion.div
-        animate={{
-          filter: dim ? 'blur(16px) saturate(0.7)' : 'blur(0px) saturate(1)',
-          scale: dim ? 1.04 : 1,
-        }}
-        initial={false}
-        transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: '50% 40%' }}
-      >
-        {children}
-      </motion.div>
-
-      <AnimatePresence>
+    <AnimatePresence>
         {phase !== 'closed' && (
           <motion.div
             key="entry-gate"
@@ -267,7 +258,6 @@ export default function EntryGate({ children }: { children: ReactNode }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
   );
 }
 

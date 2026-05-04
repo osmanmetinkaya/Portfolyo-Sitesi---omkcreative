@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProjectRow from '../components/ProjectRow';
 import Footer from '../components/Footer';
+import EntryGate from '../components/EntryGate';
 import { useI18n } from '../i18n';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -73,6 +74,7 @@ export default function HomePage() {
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
       transition={{ duration: 0.8 }}
     >
+      <EntryGate />
       <Hero />
       <main
         id="projects-start"

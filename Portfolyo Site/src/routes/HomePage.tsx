@@ -74,8 +74,8 @@ export default function HomePage() {
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
       transition={{ duration: 0.8 }}
     >
-      <EntryGate />
-      <Hero />
+      <EntryGate>
+        <Hero />
       <main
         id="projects-start"
         className="w-full pt-12 sm:pt-16 md:pt-20 px-4 sm:px-6 pb-24 sm:pb-48 rounded-t-[2.5rem] sm:rounded-t-[4rem] relative z-10 shadow-[0_-20px_50px_var(--overlay-heavy)]"
@@ -174,6 +174,7 @@ export default function HomePage() {
         </div>
       </main>
       <Footer />
+      </EntryGate>
     </motion.div>
   );
 }

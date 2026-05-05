@@ -176,6 +176,7 @@ const translations = {
     entry_gate_label: 'siteye giriş',
     entry_gate_slide: 'kaydırarak gir',
     entry_gate_tap: 'girmek için dokun',
+    entry_gate_skip: 'girişi atla',
   },
   en: {
     // Navigation
@@ -338,6 +339,7 @@ const translations = {
     entry_gate_label: 'enter the site',
     entry_gate_slide: 'slide to enter',
     entry_gate_tap: 'tap to enter',
+    entry_gate_skip: 'skip intro',
   }
 } as const;
 

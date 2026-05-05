@@ -69,10 +69,10 @@ export default function HomePage() {
   return (
     <motion.div
       key="home"
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.4 }}
     >
       <EntryGate />
       <div className="omk-gate-target">

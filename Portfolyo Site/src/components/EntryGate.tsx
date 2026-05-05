@@ -101,6 +101,27 @@ export default function EntryGate() {
     else animate(x, 0, { type: 'spring', stiffness: 320, damping: 24 });
   };
 
+  // Escape hatch — if drag/tap somehow fails (extension blocking events,
+  // a rare runtime bug), Esc and a small "skip" link still let the user in.
+  useEffect(() => {
+    if (phase !== 'idle') return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') triggerReveal();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase]);
+
+  // Final safety net — if this component is removed for any reason, make
+  // sure body classes/overflow don't stay locked.
+  useEffect(() => {
+    return () => {
+      document.body.style.overflow = '';
+      document.body.classList.remove('omk-gate-active');
+      document.body.classList.remove('omk-gate-revealing');
+    };
+  }, []);
+
   return (
     <AnimatePresence>
         {phase !== 'closed' && (
@@ -255,6 +276,17 @@ export default function EntryGate() {
                   </motion.div>
                 </motion.div>
               </div>
+
+              {/* Skip link — fail-safe for any case where drag/tap doesn't
+                  trigger. Tucked under the bar, not loud. */}
+              <button
+                type="button"
+                onClick={() => phase === 'idle' && triggerReveal()}
+                className="text-[9px] tracking-[0.4em] uppercase opacity-30 hover:opacity-70 transition-opacity"
+                style={{ color: 'rgba(240,255,194,0.7)' }}
+              >
+                {t('entry_gate_skip')}
+              </button>
             </div>
           </motion.div>
         )}

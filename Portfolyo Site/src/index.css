@@ -165,21 +165,23 @@
     outline-offset: 3px;
   }
 
-  /* Entry gate page-settle: HomePage wraps its content in .omk-gate-target.
-     While the gate is active that wrapper is dimmed + blurred; on reveal
-     it un-blurs in parallel with the radial mask animation. */
+  /* Entry gate: while active, the page content is fully hidden (no blur
+     silhouette, no peek-through) so the gate is a true black screen.
+     During the radial reveal it fades + zooms in to settle. */
   body.omk-gate-active .omk-gate-target {
-    filter: blur(14px) saturate(0.7);
-    transform: scale(1.04);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.06);
     transform-origin: 50% 40%;
     transition: none;
-    will-change: filter, transform;
   }
   body.omk-gate-revealing .omk-gate-target {
-    filter: blur(0) saturate(1);
+    opacity: 1;
+    visibility: visible;
     transform: scale(1);
     transition:
-      filter 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s,
       transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

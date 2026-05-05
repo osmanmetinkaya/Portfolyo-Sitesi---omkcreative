@@ -28,6 +28,11 @@ function initialPhase(): Phase {
 export default function EntryGate() {
   const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>(initialPhase);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }, []);
 
   const x = useMotionValue(0);
   const progress = useTransform(x, [0, DRAG_RANGE], [0, 1]);
@@ -68,16 +73,9 @@ export default function EntryGate() {
     };
   }, [phase]);
 
-  // Auto skip on reduced motion
-  useEffect(() => {
-    if (phase !== 'idle') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      try {
-        window.sessionStorage.setItem(STORAGE_KEY, '1');
-      } catch {}
-      setPhase('closed');
-    }
-  }, [phase]);
+  // Reduced-motion: keep the gate visible but downgrade drag to a single
+  // tap. Auto-skipping made the homepage feel "broken" for users who
+  // just have OS-level animations turned down.
 
   const triggerReveal = () => {
     setPhase('unlocking');
@@ -213,7 +211,7 @@ export default function EntryGate() {
                     opacity: labelOpacity,
                   }}
                 >
-                  {t('entry_gate_slide')}
+                  {reducedMotion ? t('entry_gate_tap') : t('entry_gate_slide')}
                 </motion.span>
 
                 {/* Direction chevrons */}
@@ -235,12 +233,15 @@ export default function EntryGate() {
                     height: HANDLE_SIZE,
                     x,
                   }}
-                  drag={phase === 'idle' ? 'x' : false}
+                  drag={phase === 'idle' && !reducedMotion ? 'x' : false}
                   dragConstraints={{ left: 0, right: DRAG_RANGE }}
                   dragElastic={0.04}
                   dragMomentum={false}
                   onDragEnd={handleDragEnd}
                   whileTap={{ scale: 1.06 }}
+                  onClick={() => {
+                    if (phase === 'idle' && reducedMotion) triggerReveal();
+                  }}
                 >
                   <motion.div
                     className="w-full h-full rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing"

@@ -300,8 +300,10 @@
     to   { transform: translateX(0); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .marquee-ltr, .marquee-rtl {
-      animation: none;
-    }
+    /* Slow the marquees down instead of freezing them — full stop made
+       the project covers feel broken, especially when the user just has
+       OS-level animation effects turned down. Still respects intent. */
+    .marquee-ltr { animation-duration: 80s; }
+    .marquee-rtl { animation-duration: 96s; }
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
@@ -9,10 +9,47 @@ import { useI18n } from '../i18n';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
+const ENTRY_KEY = 'omk:entered';
+
 export default function HomePage() {
   const { t } = useI18n();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const [entered, setEntered] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    try {
+      if (window.sessionStorage.getItem(ENTRY_KEY) === '1') return true;
+      if (new URLSearchParams(window.location.search).has('skip-gate')) return true;
+    } catch {}
+    return false;
+  });
+
+  // Body class settle while gate is up — page content is fully hidden,
+  // then fades in (CSS transitions in index.css)
+  useEffect(() => {
+    if (entered) {
+      document.body.classList.remove('omk-gate-active');
+      document.body.classList.add('omk-gate-revealing');
+      document.body.style.overflow = '';
+      const t = window.setTimeout(() => {
+        document.body.classList.remove('omk-gate-revealing');
+      }, 1500);
+      return () => window.clearTimeout(t);
+    }
+    document.body.classList.add('omk-gate-active');
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+      document.body.classList.remove('omk-gate-active');
+      document.body.classList.remove('omk-gate-revealing');
+    };
+  }, [entered]);
+
+  const handleEnter = () => {
+    try { window.sessionStorage.setItem(ENTRY_KEY, '1'); } catch {}
+    setEntered(true);
+  };
 
   useDocumentMeta({
     title: 'omk. — design studio',
@@ -74,7 +111,17 @@ export default function HomePage() {
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
       transition={{ duration: 0.4 }}
     >
-      <EntryGate />
+      {!entered && (
+        <EntryGate onEnter={handleEnter}>
+          <img
+            src="/logo/logo-light-svg.svg"
+            alt=""
+            aria-hidden="true"
+            className="h-16 sm:h-20 w-auto opacity-90"
+            style={{ filter: 'drop-shadow(0 0 22px rgba(240,255,194,0.5))' }}
+          />
+        </EntryGate>
+      )}
       <div className="omk-gate-target">
       <Hero />
       <main

@@ -9,47 +9,49 @@ import { useI18n } from '../i18n';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
-const ENTRY_KEY = 'omk:entered';
-
 export default function HomePage() {
   const { t } = useI18n();
   const location = useLocation();
   const navigate = useNavigate();
 
+  // Show the gate on every page load (refresh / nav back to "/").
+  // ?skip-gate URL param remains as an escape hatch.
   const [entered, setEntered] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     try {
-      if (window.sessionStorage.getItem(ENTRY_KEY) === '1') return true;
       if (new URLSearchParams(window.location.search).has('skip-gate')) return true;
     } catch {}
     return false;
   });
+  const [revealing, setRevealing] = useState(false);
 
-  // Body class settle while gate is up — page content is fully hidden,
-  // then fades in (CSS transitions in index.css)
+  // Body class lifecycle is split in two:
+  //   .omk-gate-active     → content fully hidden (gate covers everything)
+  //   .omk-gate-revealing  → content fading + scaling back into place
+  // EntryGate flips on revealing first (signals fade-in start), then onEnter
+  // unmounts the gate ~2.5s later.
   useEffect(() => {
     if (entered) {
       document.body.classList.remove('omk-gate-active');
-      document.body.classList.add('omk-gate-revealing');
       document.body.style.overflow = '';
       const t = window.setTimeout(() => {
         document.body.classList.remove('omk-gate-revealing');
-      }, 1500);
+      }, 1800);
       return () => window.clearTimeout(t);
     }
     document.body.classList.add('omk-gate-active');
     document.body.style.overflow = 'hidden';
+    if (revealing) document.body.classList.add('omk-gate-revealing');
+    else document.body.classList.remove('omk-gate-revealing');
     return () => {
       document.body.style.overflow = '';
       document.body.classList.remove('omk-gate-active');
       document.body.classList.remove('omk-gate-revealing');
     };
-  }, [entered]);
+  }, [entered, revealing]);
 
-  const handleEnter = () => {
-    try { window.sessionStorage.setItem(ENTRY_KEY, '1'); } catch {}
-    setEntered(true);
-  };
+  const handleReveal = () => setRevealing(true);
+  const handleEnter = () => setEntered(true);
 
   useDocumentMeta({
     title: 'omk. — design studio',
@@ -119,13 +121,12 @@ export default function HomePage() {
       transition={{ duration: 0.4 }}
     >
       {!entered && (
-        <EntryGate onEnter={handleEnter}>
+        <EntryGate onReveal={handleReveal} onEnter={handleEnter}>
           <img
             src="/logo/logo-light-svg.svg"
-            alt=""
-            aria-hidden="true"
-            className="h-16 sm:h-20 w-auto opacity-90"
-            style={{ filter: 'drop-shadow(0 0 22px rgba(240,255,194,0.5))' }}
+            alt="omk. design studio"
+            className="h-12 sm:h-16 w-auto opacity-90"
+            style={{ filter: 'drop-shadow(0 0 18px rgba(240,255,194,0.45))' }}
           />
         </EntryGate>
       )}

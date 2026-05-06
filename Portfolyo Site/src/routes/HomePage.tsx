@@ -58,8 +58,15 @@ export default function HomePage() {
   });
 
   // Hash desteği: "/projeler" linkinden gelinince Hero'yu geçip projelere kaydır.
+  // Gate açıkken body overflow:hidden, scroll çalışmaz — bu yüzden hash
+  // tetiklemesini gate kapandıktan sonraya erteliyoruz.
   useEffect(() => {
-    if (location.hash === '#projeler' || location.hash === '#projects-start') {
+    if (!entered) return;
+    if (!location.hash) return;
+    const target = location.hash;
+    const delay = 350; // gate'in revealing sınıfı temizlendikten sonra DOM'un settle olmasına izin ver
+
+    if (target === '#projeler' || target === '#projects-start') {
       const lenis = (window as any).lenis;
       const scrollDown = () => {
         if (lenis) {
@@ -73,16 +80,16 @@ export default function HomePage() {
           section?.scrollIntoView({ behavior: 'smooth' });
         }
       };
-      const timer = setTimeout(scrollDown, 100);
-      return () => clearTimeout(timer);
+      const timer = window.setTimeout(scrollDown, delay);
+      return () => window.clearTimeout(timer);
     }
-    if (location.hash === '#iletisim') {
-      const timer = setTimeout(() => {
+    if (target === '#iletisim') {
+      const timer = window.setTimeout(() => {
         document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-      return () => clearTimeout(timer);
+      }, delay);
+      return () => window.clearTimeout(timer);
     }
-  }, [location.hash]);
+  }, [location.hash, entered]);
 
   const row1 = projects.slice(0, 5);
   const row2 = projects.slice(5);

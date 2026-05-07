@@ -309,13 +309,12 @@
     .marquee-rtl { animation-duration: 96s; }
   }
 
-  /* MushroomLamp idle hint — soft outward ripple inviting a click. */
+  /* MushroomLamp idle hint — soft outward ripple inviting a click.
+     The transform-origin is set per-element with arbitrary `origin-[Xpx_Ypx]`
+     so this rule only owns the keyframe shape. */
   @keyframes lamp-ripple {
     0%   { transform: scale(0.85); opacity: 0.45; }
-    70%  { transform: scale(1.15); opacity: 0; }
-    100% { transform: scale(1.15); opacity: 0; }
-  }
-  .animate-\[lamp-ripple_2\.8s_ease-out_infinite\] {
-    transform-origin: 100px 90px;
+    70%  { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1.18); opacity: 0; }
   }
 }

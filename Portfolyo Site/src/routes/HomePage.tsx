@@ -9,16 +9,22 @@ import { useI18n } from '../i18n';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
+const ENTRY_FLAG = 'omk:entered:v3';
+
 export default function HomePage() {
   const { t } = useI18n();
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Show the gate on every page load (refresh / nav back to "/").
-  // ?skip-gate URL param remains as an escape hatch.
+  // Show the gate only on the very first visit per browser. Stored in
+  // localStorage so refreshing OR navigating away/back doesn't re-trigger
+  // it (the previous sessionStorage version was reset every time HomePage
+  // unmounted because the user clicked through the navbar).
+  // ?skip-gate URL param escape preserved for testing.
   const [entered, setEntered] = useState<boolean>(() => {
     if (typeof window === 'undefined') return true;
     try {
+      if (window.localStorage.getItem(ENTRY_FLAG) === '1') return true;
       if (new URLSearchParams(window.location.search).has('skip-gate')) return true;
     } catch {}
     return false;
@@ -51,7 +57,10 @@ export default function HomePage() {
   }, [entered, revealing]);
 
   const handleReveal = () => setRevealing(true);
-  const handleEnter = () => setEntered(true);
+  const handleEnter = () => {
+    try { window.localStorage.setItem(ENTRY_FLAG, '1'); } catch {}
+    setEntered(true);
+  };
 
   useDocumentMeta({
     title: 'omk. — design studio',

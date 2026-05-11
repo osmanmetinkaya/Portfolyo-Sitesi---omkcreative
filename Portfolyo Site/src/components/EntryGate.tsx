@@ -109,16 +109,17 @@ export default function EntryGate({ onReveal, onEnter, children }: Props) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[300] flex flex-col items-center justify-between select-none px-6 py-12 sm:py-20"
+      className="fixed inset-0 z-[300] flex flex-col items-center justify-between select-none px-6"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.3 } }}
       style={{
         backgroundColor: '#0a0a0c',
         maskImage,
         WebkitMaskImage: maskImage,
-        // Default mask-composite is "add" → the two ellipses' transparent
-        // areas union, growing as one liquid shape rather than only their
-        // overlap. No need to set it explicitly.
+        // Respect notch / home indicator on iOS — fall back to a sensible
+        // 3rem when env() isn't available
+        paddingTop: 'max(3rem, env(safe-area-inset-top) + 1.5rem)',
+        paddingBottom: 'max(2rem, env(safe-area-inset-bottom) + 1rem)',
       }}
       role="dialog"
       aria-label={t('entry_gate_label')}

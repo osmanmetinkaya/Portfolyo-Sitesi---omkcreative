@@ -100,7 +100,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 <h1 className="glossy-text text-preserve text-2xl sm:text-4xl md:text-8xl tracking-tighter leading-none">
                   {t(`project_${id}_title` as any)}
                 </h1>
-                <p className="text-[8px] sm:text-[10px] md:text-[12px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-60 mt-2 sm:mt-4">
+                <p className="text-[10px] sm:text-[11px] md:text-[12px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-60 mt-2 sm:mt-4">
                   {t('project_digital_exp')}
                 </p>
               </motion.div>
@@ -111,11 +111,11 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 transition={{ delay: 0.7, duration: 1 }}
                 className="text-right"
               >
-                <span className="text-[8px] sm:text-[10px] md:text-[12px] font-mono tracking-widest opacity-40">
+                <span className="text-[10px] sm:text-[11px] md:text-[12px] font-mono tracking-widest opacity-40">
                   {t(`project_${id}_date` as any)}
                 </span>
                 {t(`project_${id}_location` as any) && (
-                  <span className="block text-[8px] sm:text-[10px] md:text-[12px] font-mono tracking-widest opacity-30 mt-1">
+                  <span className="block text-[10px] sm:text-[11px] md:text-[12px] font-mono tracking-widest opacity-30 mt-1">
                     {t(`project_${id}_location` as any)}
                   </span>
                 )}
@@ -257,7 +257,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
 
                 <div
                   id="gallery-scroll"
-                  className="flex gap-3 sm:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4 sm:pb-8 -mx-1"
+                  className="flex gap-3 sm:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4 sm:pb-8 px-4 sm:px-0 -mx-4 sm:-mx-1"
                   style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
                   {['d', 'e', 'f', 'g', 'h'].map((seed, index) => (

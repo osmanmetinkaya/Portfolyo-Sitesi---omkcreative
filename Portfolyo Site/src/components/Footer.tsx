@@ -56,13 +56,13 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             <img
               src="/logo/logo-light-text-svg.svg"
               alt="omk. design studio"
-              className="h-32 sm:h-40 w-auto footer-logo-dark"
+              className="h-16 sm:h-24 md:h-32 w-auto footer-logo-dark"
             />
             <img
               src="/logo/logo-dark-text-svg.svg"
               alt=""
               aria-hidden="true"
-              className="h-32 sm:h-40 w-auto footer-logo-light"
+              className="h-16 sm:h-24 md:h-32 w-auto footer-logo-light"
             />
             <p className="max-w-xs opacity-30 text-xs sm:text-sm leading-relaxed font-light" style={{ color: 'var(--text-color)' }}>
               {t('footer_desc')}
@@ -72,7 +72,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
           {/* Links Grid */}
           <div className="md:col-span-7 grid grid-cols-2 md:grid-cols-3 gap-8 sm:gap-12">
             <div className="space-y-4 sm:space-y-6">
-              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_explore')}</h4>
+              <h4 className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_explore')}</h4>
               <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
                 {[
                   { label: t('footer_link_services'), to: '/services' },
@@ -89,7 +89,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             </div>
             
             <div className="space-y-4 sm:space-y-6">
-              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_social')}</h4>
+              <h4 className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_social')}</h4>
               <ul className="space-y-2 sm:space-y-3 text-[12px] sm:text-[13px]">
                 {[
                   { label: "instagram", href: "https://www.instagram.com/ometinkayaa" },
@@ -111,7 +111,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
             </div>
 
             <div className="space-y-4 sm:space-y-6 col-span-2 md:col-span-1">
-              <h4 className="text-[8px] sm:text-[9px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_location')}</h4>
+              <h4 className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-20 font-bold">{t('footer_location')}</h4>
               <div className="space-y-1">
                 <p className="text-[12px] sm:text-[13px] opacity-40">{t('footer_location_city')}</p>
               </div>
@@ -120,7 +120,7 @@ const Footer = ({ showCTA = true }: FooterProps) => {
         </div>
         
         {/* Bottom Bar */}
-        <div className="mt-16 sm:mt-32 pt-8 sm:pt-12 border-t flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-[8px] sm:text-[9px] tracking-[0.2em] sm:tracking-[0.3em] opacity-20 uppercase font-medium" style={{ borderColor: 'var(--border-color)' }}>
+        <div className="mt-16 sm:mt-32 pt-8 sm:pt-12 border-t flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-6 text-[10px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.3em] opacity-20 uppercase font-medium" style={{ borderColor: 'var(--border-color)' }}>
           <div className="flex gap-4 sm:gap-8 flex-wrap justify-center">
             <span>{t('footer_copyright')}</span>
             <span className="hidden md:inline">—</span>

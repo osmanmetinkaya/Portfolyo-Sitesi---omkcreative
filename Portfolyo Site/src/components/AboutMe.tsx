@@ -14,7 +14,7 @@ export default function AboutMe({ onBack, onExploreProjects }: { onBack?: () => 
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 1, ease: "easeOut" }}
-      className="min-h-screen w-full relative overflow-hidden"
+      className="min-h-[100dvh] w-full max-w-full relative overflow-hidden"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       {/* Top Header */}
@@ -33,7 +33,7 @@ export default function AboutMe({ onBack, onExploreProjects }: { onBack?: () => 
         {/* Floating Asymmetric Image */}
         <motion.div
           style={{ y: yImage }}
-          className="absolute right-[0%] sm:right-[5%] md:right-[15%] top-[15%] sm:top-[20%] w-[100vw] sm:w-[400px] md:w-[500px] aspect-[4/5] sm:aspect-[3/4] opacity-60 sm:opacity-80"
+          className="absolute right-0 sm:right-[5%] md:right-[15%] top-[15%] sm:top-[20%] w-full sm:w-[400px] md:w-[500px] max-w-full aspect-[4/5] sm:aspect-[3/4] opacity-60 sm:opacity-80"
         >
           <motion.img
             initial={{ scale: 1.05, opacity: 0, filter: "blur(10px)" }}
@@ -50,7 +50,7 @@ export default function AboutMe({ onBack, onExploreProjects }: { onBack?: () => 
         {/* Huge Typographic Statement */}
         <motion.div
           style={{ y: yText }}
-          className="relative left-0 z-10 flex flex-col pointer-events-none px-[5%] sm:px-[10%] py-32 sm:py-40"
+          className="relative left-0 z-10 flex flex-col pointer-events-none px-5 sm:px-[10%] py-32 sm:py-40"
         >
           <motion.p
             initial={{ opacity: 0, x: -30 }}

@@ -141,14 +141,17 @@ export default function App() {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 z-50 flex items-center gap-2 sm:gap-3"
+        className="fixed right-4 sm:right-6 md:right-8 z-50 flex items-center gap-2 sm:gap-3"
+        style={{
+          top: 'max(1rem, env(safe-area-inset-top))',
+        }}
       >
         <motion.button
           onClick={toggleLang}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           aria-label={lang === 'tr' ? 'Switch to English' : 'Türkçe diline geç'}
-          className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center gap-1.5"
+          className="min-w-[44px] min-h-[44px] px-3 py-2 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center gap-1.5"
           style={{
             borderColor: 'var(--border-color)',
             color: 'var(--text-color)',
@@ -177,7 +180,7 @@ export default function App() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-          className="p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center"
+          className="min-w-[44px] min-h-[44px] p-2.5 sm:p-3 md:p-4 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center"
           style={{
             borderColor: 'var(--border-color)',
             color: 'var(--text-color)',
@@ -204,8 +207,12 @@ export default function App() {
           initial={{ x: -20, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          style={{ opacity: headerOpacity, pointerEvents: headerPointerEvents as any }}
-          className="fixed top-5 left-4 sm:top-8 sm:left-6 md:top-10 md:left-12 z-[90] hidden md:block"
+          style={{
+            opacity: headerOpacity,
+            pointerEvents: headerPointerEvents as any,
+            top: 'max(1rem, env(safe-area-inset-top))',
+          }}
+          className="fixed left-4 sm:left-6 md:left-12 z-[90]"
         >
           <Link
             to="/"
@@ -214,26 +221,29 @@ export default function App() {
             <img
               src={theme === 'dark' ? '/logo/logo-light-svg.svg' : '/logo/logo-dark-svg.svg'}
               alt="omk. design studio — home"
-              className="h-10 sm:h-12 md:h-14 w-auto transition-all duration-500"
+              className="h-8 sm:h-10 md:h-14 w-auto transition-all duration-500"
             />
           </Link>
         </motion.div>
       )}
 
       {/* Floating Glass Capsule Header */}
-      <header className="fixed top-4 sm:top-6 md:top-8 left-1/2 -translate-x-1/2 z-[80] w-[calc(100%-6rem)] sm:w-[calc(100%-3rem)] md:w-auto max-w-[600px]">
+      <header
+        className="fixed left-1/2 -translate-x-1/2 z-[80] w-auto max-w-[calc(100vw-7rem)] sm:max-w-[calc(100vw-3rem)] md:max-w-[600px]"
+        style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
+      >
         <motion.div
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="flex items-center justify-center px-4 sm:px-6 md:px-16 lg:px-24 py-2.5 sm:py-3 md:py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
+          className="flex items-center justify-center px-3 sm:px-6 md:px-16 lg:px-24 py-2 sm:py-3 md:py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
           style={{
             backgroundColor: 'var(--glass-bg)',
             backdropFilter: 'blur(30px)',
             border: '1px solid var(--glass-stroke)',
           }}
         >
-          <nav className="flex items-center justify-center gap-3 sm:gap-6 md:gap-12 lg:gap-16 flex-nowrap w-full">
+          <nav className="flex items-center justify-center gap-2.5 sm:gap-6 md:gap-12 lg:gap-16 flex-nowrap w-full">
             {navItems.map((item) => (
               <motion.button
                 key={item.to}
@@ -271,7 +281,7 @@ export default function App() {
                   filter: 'brightness(1.3) drop-shadow(0 0 10px var(--glow-color))',
                 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="glossy-text text-[11px] sm:text-[13px] md:text-base tracking-[0.04em] font-semibold block whitespace-nowrap bg-transparent border-none cursor-pointer"
+                className="glossy-text text-[10px] sm:text-[13px] md:text-base tracking-[0.02em] sm:tracking-[0.04em] font-semibold block whitespace-nowrap bg-transparent border-none cursor-pointer"
                 style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}
               >
                 {item.name}

@@ -81,7 +81,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ projectNum, onSelect, onSelect3
             type="button"
             aria-label={t('project_3d_view')}
             whileHover={{ scale: 1.1, backgroundColor: 'var(--btn-hover-bg)', color: 'var(--btn-hover-text)', borderColor: 'var(--btn-hover-bg)' }}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border flex items-center justify-center transition-all duration-500 cursor-pointer group/btn"
+            className="w-10 h-10 sm:w-10 sm:h-10 md:w-9 md:h-9 rounded-full border flex items-center justify-center transition-all duration-500 cursor-pointer group/btn"
             style={{
               borderColor: 'var(--border-color)',
               backgroundColor: 'transparent',

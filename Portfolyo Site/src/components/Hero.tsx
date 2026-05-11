@@ -152,7 +152,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <div ref={heroRef} className="relative w-full h-screen overflow-hidden bg-transparent flex flex-col items-center justify-center">
+    <div ref={heroRef} className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden bg-transparent flex flex-col items-center justify-center">
       {/* Arka Plan: 3D Canvas (reduced-motion'da statik gradient fallback) */}
       <div className="absolute inset-0 z-0 pointer-events-auto cursor-crosshair">
         {reducedMotion ? (

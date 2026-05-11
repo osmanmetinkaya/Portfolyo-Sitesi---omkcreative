@@ -137,7 +137,7 @@
     background-color: var(--bg-color);
     color: var(--text-color);
     @apply font-sans;
-    min-height: 200vh;
+    min-height: 100dvh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;

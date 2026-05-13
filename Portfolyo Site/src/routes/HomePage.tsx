@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
@@ -68,14 +68,52 @@ export default function HomePage() {
     ogImage: '/profile_minimal.png',
   });
 
+  // Initial-mount hash → instant jump BEFORE first paint so the user never
+  // sees Hero flash when coming from another route (e.g. About → "iletişim").
+  // Subsequent hash changes (same page) keep the smooth scroll below.
+  const hashHandled = useRef<string | null>(null);
+
+  useLayoutEffect(() => {
+    if (!entered) return;
+    if (!location.hash) return;
+    if (hashHandled.current === location.hash) return; // smooth path will handle this
+    hashHandled.current = location.hash;
+    const target = location.hash;
+    const lenis = (window as any).lenis;
+
+    const jump = (top: number) => {
+      if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+      else window.scrollTo({ top, behavior: 'auto' });
+    };
+
+    // Element might not be in DOM yet (lazy paint) — retry a few frames.
+    let frame = 0;
+    const tryJump = () => {
+      const el =
+        target === '#iletisim'
+          ? document.querySelector('footer')
+          : document.getElementById('projects-start');
+      if (el) {
+        const top = (el as HTMLElement).offsetTop;
+        jump(top);
+      } else if (frame++ < 6) {
+        requestAnimationFrame(tryJump);
+      }
+    };
+    tryJump();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entered]);
+
   // Hash desteği: "/projeler" linkinden gelinince Hero'yu geçip projelere kaydır.
-  // Gate açıkken body overflow:hidden, scroll çalışmaz — bu yüzden hash
-  // tetiklemesini gate kapandıktan sonraya erteliyoruz.
+  // Bu useEffect yalnızca aynı sayfada hash değiştiğinde smooth scroll yapar
+  // (initial mount useLayoutEffect tarafından instant olarak ele alındı).
   useEffect(() => {
     if (!entered) return;
     if (!location.hash) return;
+    if (hashHandled.current === location.hash) return;
+    hashHandled.current = location.hash;
     const target = location.hash;
-    const delay = 350; // gate'in revealing sınıfı temizlendikten sonra DOM'un settle olmasına izin ver
+    const delay = 200;
 
     if (target === '#projeler' || target === '#projects-start') {
       const lenis = (window as any).lenis;

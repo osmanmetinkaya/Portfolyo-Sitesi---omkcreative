@@ -39,10 +39,10 @@ const translations = {
     project_3d_label: '3d görseller',
 
     // Per-project data
-    project_1_title: 'Skoda Zamanı',
+    project_1_title: 'Škoda Zamanı',
     project_1_date: '2-7 şubat 2025',
     project_1_location: 'Maxx Royal Belek Golf Resort',
-    project_2_title: 'Proje 2',
+    project_2_title: 'Škoda D Şarj Alanı Galataport',
     project_2_date: 'nisan 2024',
     project_2_location: '',
     project_3_title: 'Proje 3',
@@ -200,10 +200,10 @@ const translations = {
     project_3d_label: '3d visuals',
 
     // Per-project data
-    project_1_title: 'Skoda Zamanı',
+    project_1_title: 'Škoda Zamanı',
     project_1_date: 'feb 2-7, 2025',
     project_1_location: 'Maxx Royal Belek Golf Resort',
-    project_2_title: 'Project 2',
+    project_2_title: 'Škoda D Charging Area Galataport',
     project_2_date: 'april 2024',
     project_2_location: '',
     project_3_title: 'Project 3',

@@ -171,10 +171,6 @@ const translations = {
 
     // SEO
     seo_home_description: 'omk. — İstanbul merkezli bağımsız tasarım stüdyosu. 3D modelleme, mekan tasarımı, grafik ve konsept çalışmaları. Osman Metin Kaya tarafından kurgulanan görsel deneyimler.',
-
-    // Entry gate
-    entry_gate_label: 'siteye giriş',
-    entry_gate_lamp_hint: 'ışığı aç',
   },
   en: {
     // Navigation
@@ -332,10 +328,6 @@ const translations = {
 
     // SEO
     seo_home_description: 'omk. — Istanbul-based independent design studio. 3D modeling, spatial design, graphic and concept work by Osman Metin Kaya.',
-
-    // Entry gate
-    entry_gate_label: 'enter the site',
-    entry_gate_lamp_hint: 'turn on the light',
   }
 } as const;
 

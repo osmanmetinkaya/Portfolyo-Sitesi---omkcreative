@@ -1,66 +1,17 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Hero from '../components/Hero';
 import ProjectRow from '../components/ProjectRow';
 import Footer from '../components/Footer';
-import EntryGate from '../components/EntryGate';
 import { useI18n } from '../i18n';
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
-
-const ENTRY_FLAG = 'omk:entered:v3';
 
 export default function HomePage() {
   const { t } = useI18n();
   const location = useLocation();
   const navigate = useNavigate();
-
-  // Show the gate only on the very first visit per browser. Stored in
-  // localStorage so refreshing OR navigating away/back doesn't re-trigger
-  // it (the previous sessionStorage version was reset every time HomePage
-  // unmounted because the user clicked through the navbar).
-  // ?skip-gate URL param escape preserved for testing.
-  const [entered, setEntered] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    try {
-      if (window.localStorage.getItem(ENTRY_FLAG) === '1') return true;
-      if (new URLSearchParams(window.location.search).has('skip-gate')) return true;
-    } catch {}
-    return false;
-  });
-  const [revealing, setRevealing] = useState(false);
-
-  // Body class lifecycle is split in two:
-  //   .omk-gate-active     → content fully hidden (gate covers everything)
-  //   .omk-gate-revealing  → content fading + scaling back into place
-  // EntryGate flips on revealing first (signals fade-in start), then onEnter
-  // unmounts the gate ~2.5s later.
-  useEffect(() => {
-    if (entered) {
-      document.body.classList.remove('omk-gate-active');
-      document.body.style.overflow = '';
-      const t = window.setTimeout(() => {
-        document.body.classList.remove('omk-gate-revealing');
-      }, 1800);
-      return () => window.clearTimeout(t);
-    }
-    document.body.classList.add('omk-gate-active');
-    document.body.style.overflow = 'hidden';
-    if (revealing) document.body.classList.add('omk-gate-revealing');
-    else document.body.classList.remove('omk-gate-revealing');
-    return () => {
-      document.body.style.overflow = '';
-      document.body.classList.remove('omk-gate-active');
-      document.body.classList.remove('omk-gate-revealing');
-    };
-  }, [entered, revealing]);
-
-  const handleReveal = () => setRevealing(true);
-  const handleEnter = () => {
-    try { window.localStorage.setItem(ENTRY_FLAG, '1'); } catch {}
-    setEntered(true);
-  };
 
   useDocumentMeta({
     title: 'omk. — design studio',
@@ -74,7 +25,6 @@ export default function HomePage() {
   const hashHandled = useRef<string | null>(null);
 
   useLayoutEffect(() => {
-    if (!entered) return;
     if (!location.hash) return;
     if (hashHandled.current === location.hash) return; // smooth path will handle this
     hashHandled.current = location.hash;
@@ -102,13 +52,12 @@ export default function HomePage() {
     };
     tryJump();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [entered]);
+  }, []);
 
   // Hash desteği: "/projeler" linkinden gelinince Hero'yu geçip projelere kaydır.
   // Bu useEffect yalnızca aynı sayfada hash değiştiğinde smooth scroll yapar
   // (initial mount useLayoutEffect tarafından instant olarak ele alındı).
   useEffect(() => {
-    if (!entered) return;
     if (!location.hash) return;
     if (hashHandled.current === location.hash) return;
     hashHandled.current = location.hash;
@@ -138,7 +87,7 @@ export default function HomePage() {
       }, delay);
       return () => window.clearTimeout(timer);
     }
-  }, [location.hash, entered]);
+  }, [location.hash]);
 
   const row1 = projects.slice(0, 5);
   const row2 = projects.slice(5);
@@ -167,17 +116,6 @@ export default function HomePage() {
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
       transition={{ duration: 0.4 }}
     >
-      {!entered && (
-        <EntryGate onReveal={handleReveal} onEnter={handleEnter}>
-          <img
-            src="/logo/logo-light-svg.svg"
-            alt="omk. design studio"
-            className="h-12 sm:h-16 w-auto opacity-90"
-            style={{ filter: 'drop-shadow(0 0 18px rgba(240,255,194,0.45))' }}
-          />
-        </EntryGate>
-      )}
-      <div className="omk-gate-target">
       <Hero />
       <main
         id="projects-start"
@@ -277,7 +215,6 @@ export default function HomePage() {
         </div>
       </main>
       <Footer />
-      </div>
     </motion.div>
   );
 }

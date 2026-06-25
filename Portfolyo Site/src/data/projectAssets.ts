@@ -6,7 +6,8 @@ export interface ProjectAssets {
   hero?: string;        // üst geniş kapak (21/9)
   grid?: string[];      // iki kare detay
   wide?: string;        // tam genişlik geniş görsel (21/9)
-  video?: string;       // loop oynayan tanıtım videosu
+  video?: string;       // loop oynayan tek tanıtım videosu
+  videos?: string[];    // birden fazla loop video (video alanına göre önceliklidir)
   gallery?: string[];   // yatay kaydırmalı galeri kartları
   galleryAspect?: 'portrait' | 'landscape'; // galeri kart oranı (varsayılan portrait)
 }
@@ -41,6 +42,7 @@ export const projectAssets: Record<number, ProjectAssets> = {
     hero: '/projects/space-talks/st-stage-night.jpg',
     grid: ['/projects/space-talks/st-exterior-night.jpg', '/projects/space-talks/st-dexterity-night.jpg'],
     wide: '/projects/space-talks/st-stage-day.jpg',
+    videos: ['/projects/space-talks/dis.mp4', '/projects/space-talks/ic.mp4'],
     galleryAspect: 'landscape',
     gallery: [
       '/projects/space-talks/st-front-night.jpg',

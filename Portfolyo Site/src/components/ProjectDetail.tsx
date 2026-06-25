@@ -39,6 +39,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
   const gallerySrcs =
     assets.gallery ??
     ['d', 'e', 'f', 'g', 'h'].map((s) => `https://picsum.photos/seed/proje${id}${s}/512/640`);
+  const videoList = assets.videos ?? (assets.video ? [assets.video] : []);
   const galleryCardClass =
     assets.galleryAspect === 'landscape'
       ? 'flex-none w-[300px] sm:w-[460px] md:w-[680px] aspect-[3/2] rounded-xl sm:rounded-2xl overflow-hidden bg-[color:var(--glass-bg)] snap-start'
@@ -241,25 +242,26 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               />
             </motion.div>
 
-            {/* Loop Video */}
-            {assets.video && (
+            {/* Loop Video(s) */}
+            {videoList.map((src, i) => (
               <motion.div
+                key={src}
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-[color:var(--glass-bg)]"
               >
                 <video
-                  src={assets.video}
+                  src={src}
                   autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload={i === 0 ? 'metadata' : 'none'}
                   className="w-full h-full object-cover"
                 />
               </motion.div>
-            )}
+            ))}
 
             {/* Final Vision Text */}
             <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-8 py-12 sm:py-24 px-2">

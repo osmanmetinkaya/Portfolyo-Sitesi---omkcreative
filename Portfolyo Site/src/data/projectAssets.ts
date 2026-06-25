@@ -68,6 +68,23 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 5 — Mercedes-Benz İşin Yıldızları (slug: mb-iy) — 16:9 render'lar
+  5: {
+    hero: '/projects/mb-iy/mb-arch.jpg',
+    grid: ['/projects/mb-iy/mb-vans-closeup.jpg', '/projects/mb-iy/mb-pavilion.jpg'],
+    wide: '/projects/mb-iy/mb-aerial.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/mb-iy/mb-arch-side.jpg',
+      '/projects/mb-iy/mb-elevation.jpg',
+      '/projects/mb-iy/mb-vans-line.jpg',
+      '/projects/mb-iy/mb-flags.jpg',
+      '/projects/mb-iy/mb-cafe-pavilion.jpg',
+      '/projects/mb-iy/mb-cafe.jpg',
+      '/projects/mb-iy/mb-plan-top.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

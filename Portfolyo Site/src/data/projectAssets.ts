@@ -8,9 +8,34 @@ export interface ProjectAssets {
   wide?: string;        // tam genişlik geniş görsel (21/9)
   video?: string;       // loop oynayan tanıtım videosu
   gallery?: string[];   // yatay kaydırmalı galeri kartları
+  galleryAspect?: 'portrait' | 'landscape'; // galeri kart oranı (varsayılan portrait)
 }
 
 export const projectAssets: Record<number, ProjectAssets> = {
+  // 1 — Škoda Zamanı (slug: skoda-zamani) — tümü yatay 3:2 fotoğraf
+  1: {
+    hero: '/projects/skoda-zamani/kry_0368.jpg',
+    grid: ['/projects/skoda-zamani/srk_7844.jpg', '/projects/skoda-zamani/srk_7852.jpg'],
+    wide: '/projects/skoda-zamani/kry_7916.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/skoda-zamani/kry_0372.jpg',
+      '/projects/skoda-zamani/kry_7895.jpg',
+      '/projects/skoda-zamani/kry_8704.jpg',
+      '/projects/skoda-zamani/srk_7732.jpg',
+      '/projects/skoda-zamani/srk_7797.jpg',
+      '/projects/skoda-zamani/srk_8136.jpg',
+      '/projects/skoda-zamani/setup-1.jpg',
+      '/projects/skoda-zamani/setup-11.jpg',
+      '/projects/skoda-zamani/setup-15.jpg',
+      '/projects/skoda-zamani/setup-17.jpg',
+      '/projects/skoda-zamani/setup-19.jpg',
+      '/projects/skoda-zamani/setup-20.jpg',
+      '/projects/skoda-zamani/setup-24.jpg',
+      '/projects/skoda-zamani/setup-25.jpg',
+      '/projects/skoda-zamani/setup-43.jpg',
+    ],
+  },
   // 2 — Škoda D Şarj Alanı Galataport (slug: biox-nutrxn)
   2: {
     hero: '/projects/biox-nutrxn/3.jpg',

@@ -39,6 +39,10 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
   const gallerySrcs =
     assets.gallery ??
     ['d', 'e', 'f', 'g', 'h'].map((s) => `https://picsum.photos/seed/proje${id}${s}/512/640`);
+  const galleryCardClass =
+    assets.galleryAspect === 'landscape'
+      ? 'flex-none w-[300px] sm:w-[460px] md:w-[680px] aspect-[3/2] rounded-xl sm:rounded-2xl overflow-hidden bg-[color:var(--glass-bg)] snap-start'
+      : 'flex-none w-[220px] sm:w-[300px] md:w-[500px] aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden bg-[color:var(--glass-bg)] snap-start';
   
   useEffect(() => {
     const jumpToTop = () => {
@@ -311,7 +315,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
-                      className="flex-none w-[220px] sm:w-[300px] md:w-[500px] aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden bg-[color:var(--glass-bg)] snap-start"
+                      className={galleryCardClass}
                     >
                       <img
                         src={src}

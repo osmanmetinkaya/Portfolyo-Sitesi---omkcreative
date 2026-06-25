@@ -13,7 +13,7 @@ export const projects: ProjectMeta[] = [
   { id: 3,  slug: 'space-talks',            cover: '/1000x200px/slider-1000x200pxmb-iy1.jpg' },
   { id: 4,  slug: 'tcl-iffalcon',           cover: '/1000x200px/slider-1000x200pxnavee-sahne.jpg' },
   { id: 5,  slug: 'mb-iy',                  cover: '/1000x200px/slider-1000x200pxsapce-talks.jpg' },
-  { id: 6,  slug: 'skoda-trabzon',          cover: '/1000x200px/slider-1000x200pxskoda-trbzn.jpg' },
+  { id: 6,  slug: 'tcl-mandarin',           cover: '/1000x200px/slider-1000x200pxskoda-trbzn.jpg' },
   { id: 7,  slug: 'skoda-trabzon-2',        cover: '/1000x200px/slider-1000x200pxskoda-trbzn2.jpg' },
   { id: 8,  slug: 'turkcell-5g',            cover: '/1000x200px/slider-1000x200pxtcell-5g.jpg' },
   { id: 9,  slug: 'navee-sahne',            cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },

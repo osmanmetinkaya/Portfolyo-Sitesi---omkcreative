@@ -85,6 +85,26 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 6 — TCL SQD Mini Led Lansmanı (slug: tcl-mandarin) — 16:9 render'lar
+  6: {
+    hero: '/projects/tcl-mandarin/tcl-stage.jpg',
+    grid: ['/projects/tcl-mandarin/tcl-gaming.jpg', '/projects/tcl-mandarin/tcl-tv-wall.jpg'],
+    wide: '/projects/tcl-mandarin/tcl-darkroom.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/tcl-mandarin/tcl-poolside.jpg',
+      '/projects/tcl-mandarin/tcl-entrance.jpg',
+      '/projects/tcl-mandarin/tcl-lobby.jpg',
+      '/projects/tcl-mandarin/tcl-cinemazone.jpg',
+      '/projects/tcl-mandarin/tcl-showcase.jpg',
+      '/projects/tcl-mandarin/tcl-booth.jpg',
+      '/projects/tcl-mandarin/tcl-arsenal.jpg',
+      '/projects/tcl-mandarin/tcl-arsenal-detail.jpg',
+      '/projects/tcl-mandarin/tcl-terrace.jpg',
+      '/projects/tcl-mandarin/tcl-terrace-overview.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

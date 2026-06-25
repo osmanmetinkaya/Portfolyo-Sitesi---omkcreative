@@ -105,6 +105,25 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 7 — Xiaomi RN15 Lansmanı (slug: xiaomi-rn15) — 16:9 render'lar
+  7: {
+    hero: '/projects/xiaomi-rn15/xrn-stage.jpg',
+    grid: ['/projects/xiaomi-rn15/xrn-glasses.jpg', '/projects/xiaomi-rn15/xrn-photo-area.jpg'],
+    wide: '/projects/xiaomi-rn15/xrn-portals.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/xiaomi-rn15/xrn-registration.jpg',
+      '/projects/xiaomi-rn15/xrn-product-hall.jpg',
+      '/projects/xiaomi-rn15/xrn-glasses-zone.jpg',
+      '/projects/xiaomi-rn15/xrn-titan.jpg',
+      '/projects/xiaomi-rn15/xrn-droptest.jpg',
+      '/projects/xiaomi-rn15/xrn-lounge.jpg',
+      '/projects/xiaomi-rn15/xrn-photo-zone.jpg',
+      '/projects/xiaomi-rn15/xrn-stage-angle.jpg',
+      '/projects/xiaomi-rn15/xrn-topview.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

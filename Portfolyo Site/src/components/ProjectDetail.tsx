@@ -7,6 +7,7 @@ import React, { useEffect } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Footer from "./Footer";
 import { useI18n } from "../i18n";
+import { getProjectAssets } from "../data/projectAssets";
 
 interface ProjectDetailProps {
   id: number;
@@ -15,6 +16,15 @@ interface ProjectDetailProps {
 
 const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
   const { t } = useI18n();
+  const assets = getProjectAssets(id);
+
+  const heroSrc = assets.hero ?? `https://picsum.photos/seed/proje${id}/1280/720`;
+  const gridSrc = (i: number) =>
+    assets.grid?.[i] ?? `https://picsum.photos/seed/proje${id}${i === 0 ? 'a' : 'b'}/640/640`;
+  const wideSrc = assets.wide ?? `https://picsum.photos/seed/proje${id}c/1280/720`;
+  const gallerySrcs =
+    assets.gallery ??
+    ['d', 'e', 'f', 'g', 'h'].map((s) => `https://picsum.photos/seed/proje${id}${s}/512/640`);
   
   useEffect(() => {
     const jumpToTop = () => {
@@ -78,7 +88,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 1.5, ease: [0.2, 0.65, 0.3, 0.9] }}
-              src={`https://picsum.photos/seed/proje${id}/1280/720`}
+              src={heroSrc}
               alt={`Project ${id}`}
               referrerPolicy="no-referrer"
               loading="eager"
@@ -163,7 +173,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 className="aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-[color:var(--glass-bg)]"
               >
                 <img
-                  src={`https://picsum.photos/seed/proje${id}a/640/640`}
+                  src={gridSrc(0)}
                   alt="Detail 1"
                   referrerPolicy="no-referrer"
                   loading="lazy"
@@ -179,7 +189,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 className="aspect-square rounded-2xl sm:rounded-3xl overflow-hidden bg-[color:var(--glass-bg)]"
               >
                 <img
-                  src={`https://picsum.photos/seed/proje${id}b/640/640`}
+                  src={gridSrc(1)}
                   alt="Detail 2"
                   referrerPolicy="no-referrer"
                   loading="lazy"
@@ -204,7 +214,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               className="w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-[color:var(--glass-bg)]"
             >
               <img
-                src={`https://picsum.photos/seed/proje${id}c/1280/720`}
+                src={wideSrc}
                 alt="Wide Detail"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -212,6 +222,26 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
             </motion.div>
+
+            {/* Loop Video */}
+            {assets.video && (
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-[color:var(--glass-bg)]"
+              >
+                <video
+                  src={assets.video}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+            )}
 
             {/* Final Vision Text */}
             <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-8 py-12 sm:py-24 px-2">
@@ -260,9 +290,9 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                   className="flex gap-3 sm:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4 sm:pb-8 px-4 sm:px-0 -mx-4 sm:-mx-1"
                   style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                 >
-                  {['d', 'e', 'f', 'g', 'h'].map((seed, index) => (
+                  {gallerySrcs.map((src, index) => (
                     <motion.div
-                      key={seed}
+                      key={src}
                       initial={{ opacity: 0, x: 20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
@@ -270,7 +300,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                       className="flex-none w-[220px] sm:w-[300px] md:w-[500px] aspect-[4/5] rounded-xl sm:rounded-2xl overflow-hidden bg-[color:var(--glass-bg)] snap-start"
                     >
                       <img
-                        src={`https://picsum.photos/seed/proje${id}${seed}/512/640`}
+                        src={src}
                         alt={`Gallery ${index + 1}`}
                         className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                         referrerPolicy="no-referrer"

@@ -18,6 +18,15 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
   const { t } = useI18n();
   const assets = getProjectAssets(id);
 
+  // Proje-bazlı metin override: t() eksik anahtarda anahtarın kendisini döner,
+  // bunu sentinel olarak kullanıp yoksa ortak metne düşeriz.
+  const tOverride = (key: string, fallback: string) => {
+    const v = t(key as any);
+    return v === key ? t(fallback as any) : v;
+  };
+  const tagline = tOverride(`project_${id}_tagline`, 'project_digital_exp');
+  const story = tOverride(`project_${id}_story`, 'project_story_text');
+
   const heroSrc = assets.hero ?? `https://picsum.photos/seed/proje${id}/1280/720`;
   const gridSrc = (i: number) =>
     assets.grid?.[i] ?? `https://picsum.photos/seed/proje${id}${i === 0 ? 'a' : 'b'}/640/640`;
@@ -111,7 +120,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
                   {t(`project_${id}_title` as any)}
                 </h1>
                 <p className="text-[10px] sm:text-[11px] md:text-[12px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-60 mt-2 sm:mt-4">
-                  {t('project_digital_exp')}
+                  {tagline}
                 </p>
               </motion.div>
 
@@ -145,7 +154,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               <div className="space-y-3 sm:space-y-6">
                 <h4 className="text-[10px] sm:text-[12px] md:text-[14px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-30 font-bold">{t('project_story_title')}</h4>
                 <p className="text-lg sm:text-2xl md:text-5xl leading-[1.2] sm:leading-[1.1] opacity-80 font-light tracking-tight">
-                  {t('project_story_text')}
+                  {story}
                 </p>
               </div>
             </motion.div>

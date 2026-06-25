@@ -6,6 +6,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useI18n } from "../i18n";
+import { getProjectAssets } from "../data/projectAssets";
 
 interface ProjectRowProps {
   projectNum: number;
@@ -17,6 +18,9 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ projectNum, onSelect, onSelect3
   const [isHovered, setIsHovered] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const { t } = useI18n();
+
+  const hoverImage =
+    getProjectAssets(projectNum).hero ?? `https://picsum.photos/seed/proje${projectNum}/512/288`;
 
   const handleMouseMove = (e: React.MouseEvent) => {
     const rect = e.currentTarget.closest('.project-row')?.getBoundingClientRect();
@@ -116,7 +120,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ projectNum, onSelect, onSelect3
             style={{ left: 0, top: 0 }}
           >
             <img
-              src={`https://picsum.photos/seed/proje${projectNum}/512/288`}
+              src={hoverImage}
               alt={`${t('project_label')} ${projectNum}`}
               referrerPolicy="no-referrer"
               loading="lazy"

@@ -36,7 +36,7 @@ export const projectAssets: Record<number, ProjectAssets> = {
       '/projects/skoda-zamani/setup-43.jpg',
     ],
   },
-  // 3 — Space Talks (konsept tasarım, slug: mb-iy) — 16:9 render'lar
+  // 3 — Space Talks (konsept tasarım, slug: space-talks) — 16:9 render'lar
   3: {
     hero: '/projects/space-talks/st-stage-night.jpg',
     grid: ['/projects/space-talks/st-exterior-night.jpg', '/projects/space-talks/st-dexterity-night.jpg'],
@@ -51,16 +51,16 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
-  // 2 — Škoda D Şarj Alanı Galataport (slug: biox-nutrxn)
+  // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
-    hero: '/projects/biox-nutrxn/3.jpg',
-    grid: ['/projects/biox-nutrxn/1.jpg', '/projects/biox-nutrxn/4.jpg'],
-    wide: '/projects/biox-nutrxn/7.jpg',
-    video: '/projects/biox-nutrxn/kurulum.mp4',
+    hero: '/projects/skoda-d-galataport/3.jpg',
+    grid: ['/projects/skoda-d-galataport/1.jpg', '/projects/skoda-d-galataport/4.jpg'],
+    wide: '/projects/skoda-d-galataport/7.jpg',
+    video: '/projects/skoda-d-galataport/kurulum.mp4',
     gallery: [
-      '/projects/biox-nutrxn/2.jpg',
-      '/projects/biox-nutrxn/6.jpg',
-      '/projects/biox-nutrxn/8.jpg',
+      '/projects/skoda-d-galataport/2.jpg',
+      '/projects/skoda-d-galataport/6.jpg',
+      '/projects/skoda-d-galataport/8.jpg',
     ],
   },
 };

@@ -53,6 +53,21 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 4 — iFFALCON Part Private Konsept (slug: tcl-iffalcon) — 16:9 render'lar
+  4: {
+    hero: '/projects/tcl-iffalcon/iff-stage.jpg',
+    grid: ['/projects/tcl-iffalcon/iff-gaming-detail.jpg', '/projects/tcl-iffalcon/iff-tv-wall.jpg'],
+    wide: '/projects/tcl-iffalcon/iff-hall.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/tcl-iffalcon/iff-lounge-ballpit.jpg',
+      '/projects/tcl-iffalcon/iff-gaming-area.jpg',
+      '/projects/tcl-iffalcon/iff-foyer.jpg',
+      '/projects/tcl-iffalcon/iff-lounge-teal.jpg',
+      '/projects/tcl-iffalcon/iff-backdrop.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

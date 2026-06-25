@@ -14,17 +14,17 @@ export interface ProjectAssets {
 export const projectAssets: Record<number, ProjectAssets> = {
   // 1 — Škoda Zamanı (slug: skoda-zamani) — tümü yatay 3:2 fotoğraf
   1: {
-    hero: '/projects/skoda-zamani/kry_0368.jpg',
+    hero: '/projects/skoda-zamani/srk_8136.jpg',
     grid: ['/projects/skoda-zamani/srk_7844.jpg', '/projects/skoda-zamani/srk_7852.jpg'],
     wide: '/projects/skoda-zamani/kry_7916.jpg',
     galleryAspect: 'landscape',
     gallery: [
+      '/projects/skoda-zamani/kry_0368.jpg',
       '/projects/skoda-zamani/kry_0372.jpg',
       '/projects/skoda-zamani/kry_7895.jpg',
       '/projects/skoda-zamani/kry_8704.jpg',
       '/projects/skoda-zamani/srk_7732.jpg',
       '/projects/skoda-zamani/srk_7797.jpg',
-      '/projects/skoda-zamani/srk_8136.jpg',
       '/projects/skoda-zamani/setup-1.jpg',
       '/projects/skoda-zamani/setup-11.jpg',
       '/projects/skoda-zamani/setup-15.jpg',

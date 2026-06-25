@@ -36,6 +36,21 @@ export const projectAssets: Record<number, ProjectAssets> = {
       '/projects/skoda-zamani/setup-43.jpg',
     ],
   },
+  // 3 — Space Talks (konsept tasarım, slug: mb-iy) — 16:9 render'lar
+  3: {
+    hero: '/projects/space-talks/st-stage-night.jpg',
+    grid: ['/projects/space-talks/st-exterior-night.jpg', '/projects/space-talks/st-dexterity-night.jpg'],
+    wide: '/projects/space-talks/st-stage-day.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/space-talks/st-front-night.jpg',
+      '/projects/space-talks/st-front-day.jpg',
+      '/projects/space-talks/st-exterior-day.jpg',
+      '/projects/space-talks/st-dexterity-day.jpg',
+      '/projects/space-talks/st-front-night2.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: biox-nutrxn)
   2: {
     hero: '/projects/biox-nutrxn/3.jpg',

@@ -26,6 +26,11 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
   };
   const tagline = tOverride(`project_${id}_tagline`, 'project_digital_exp');
   const story = tOverride(`project_${id}_story`, 'project_story_text');
+  const role = tOverride(`project_${id}_role`, 'project_role_desc');
+  const mainDesc = tOverride(`project_${id}_main`, 'project_main_desc');
+  const vision = tOverride(`project_${id}_vision`, 'project_vision_text');
+  const techKey = `project_${id}_tech`;
+  const tech = t(techKey as any) === techKey ? 'React, Three.js, Framer Motion' : t(techKey as any);
 
   const heroSrc = assets.hero ?? `https://picsum.photos/seed/proje${id}/1280/720`;
   const gridSrc = (i: number) =>
@@ -164,11 +169,11 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
               <div className="md:col-span-4 space-y-6 sm:space-y-8">
                 <div className="space-y-1 sm:space-y-2">
                   <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] opacity-20 font-bold">{t('project_role_title')}</h4>
-                  <p className="text-xs sm:text-sm opacity-60">{t('project_role_desc')}</p>
+                  <p className="text-xs sm:text-sm opacity-60">{role}</p>
                 </div>
                 <div className="space-y-1 sm:space-y-2">
                   <h4 className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] opacity-20 font-bold">{t('project_tech_title')}</h4>
-                  <p className="text-xs sm:text-sm opacity-60">React, Three.js, Framer Motion</p>
+                  <p className="text-xs sm:text-sm opacity-60">{tech}</p>
                 </div>
               </div>
             </div>
@@ -211,7 +216,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
             {/* Main Project Description */}
             <div className="max-w-4xl mx-auto text-center px-2">
               <p className="text-sm sm:text-base md:text-xl leading-relaxed opacity-40 font-light">
-                {t('project_main_desc')}
+                {mainDesc}
               </p>
             </div>
 
@@ -256,7 +261,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
             <div className="max-w-3xl mx-auto text-center space-y-4 sm:space-y-8 py-12 sm:py-24 px-2">
               <h3 className="text-xl sm:text-2xl md:text-4xl glossy-text">{t('project_vision_title')}</h3>
               <p className="text-sm sm:text-base md:text-lg opacity-40 font-light leading-relaxed">
-                {t('project_vision_text')}
+                {vision}
               </p>
             </div>
 

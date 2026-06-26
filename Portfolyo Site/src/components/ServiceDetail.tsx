@@ -18,10 +18,10 @@ export default function ServiceDetail({ id, onBack }: Props) {
     subtitle: t(`service_detail_${id + 1}_subtitle` as any),
     desc: t(`service_detail_${id + 1}_desc` as any),
     tags: [
-      ["Blender", "ZBrush", "Substance Painter", "Maya"],
-      ["Unreal Engine", "Octane Render", "V-Ray", "Cinema4D"],
-      ["Illustrator", "Photoshop", "Figma", "Typography"],
-      ["Concept Art", "Digital Painting", "Storyboard", "Matte Painting"]
+      ["Blender", "AutoCAD"],
+      ["Blender", "AutoCAD", "Adobe Illustrator"],
+      ["Adobe Illustrator", "Adobe Photoshop"],
+      ["Blender", "Adobe Illustrator", "Adobe Photoshop"]
     ][id] || []
   };
 

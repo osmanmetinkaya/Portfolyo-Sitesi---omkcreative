@@ -19,7 +19,7 @@ export const projects: ProjectMeta[] = [
   { id: 9,  slug: 'bioxcin',                cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },
   { id: 10, slug: 'turkcell-hbomax',        cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
   { id: 11, slug: 'skoda-trabzon-aracsergi', cover: '/projects/skoda-trabzon-aracsergi/str-wide.jpg' },
-  { id: 12, slug: 'navee',                  cover: '/projects/navee/nv-033.jpg' },
+  { id: 12, slug: 'navee-lansman',          cover: '/projects/navee/nv-033.jpg' },
 ];
 
 export const findProjectBySlug = (slug: string): ProjectMeta | undefined =>

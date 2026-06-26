@@ -17,7 +17,7 @@ export const projects: ProjectMeta[] = [
   { id: 7,  slug: 'xiaomi-rn15',            cover: '/1000x200px/slider-1000x200pxskoda-trbzn2.jpg' },
   { id: 8,  slug: 'turkcell-5g',            cover: '/1000x200px/slider-1000x200pxtcell-5g.jpg' },
   { id: 9,  slug: 'bioxcin',                cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },
-  { id: 10, slug: 'xiaomi-redmi-note-15',   cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
+  { id: 10, slug: 'turkcell-hbomax',        cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
 ];
 
 export const findProjectBySlug = (slug: string): ProjectMeta | undefined =>

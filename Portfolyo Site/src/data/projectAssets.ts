@@ -152,6 +152,19 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 10 — Turkcell TV+ × HBO Max Lansmanı (slug: turkcell-hbomax) — 16:9 render'lar
+  10: {
+    hero: '/projects/turkcell-hbomax/hbo-throne.jpg',
+    grid: ['/projects/turkcell-hbomax/hbo-friends.jpg', '/projects/turkcell-hbomax/hbo-harrypotter.jpg'],
+    wide: '/projects/turkcell-hbomax/hbo-entrance.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-hbomax/hbo-got-ruins.jpg',
+      '/projects/turkcell-hbomax/hbo-topview1.jpg',
+      '/projects/turkcell-hbomax/hbo-topview2.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

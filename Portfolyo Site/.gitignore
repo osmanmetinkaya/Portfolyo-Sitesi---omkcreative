@@ -7,3 +7,8 @@ coverage/
 .env*
 !.env.example
 .claude/
+
+# Ham render kaynakları — proje görselleri optimize edilip JPG olarak eklenir.
+# Büyük PNG/MP4'lerin yanlışlıkla commit'lenmesini engeller.
+public/projects/**/*.png
+public/projects/**/*.PNG

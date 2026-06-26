@@ -33,17 +33,17 @@ export default function AboutMe({ onBack, onExploreProjects }: { onBack?: () => 
         {/* Floating Asymmetric Image */}
         <motion.div
           style={{ y: yImage }}
-          className="absolute right-0 sm:right-[5%] md:right-[15%] top-[15%] sm:top-[20%] w-full sm:w-[400px] md:w-[500px] max-w-full aspect-[4/5] sm:aspect-[3/4] opacity-60 sm:opacity-80"
+          className="absolute right-0 sm:right-[5%] md:right-[15%] top-[15%] sm:top-[20%] w-full sm:w-[400px] md:w-[460px] max-w-full aspect-[4/5] opacity-25 sm:opacity-100 rounded-2xl overflow-hidden shadow-2xl ring-1 ring-[color:var(--border-color)]"
         >
           <motion.img
             initial={{ scale: 1.05, opacity: 0, filter: "blur(10px)" }}
             animate={{ scale: 1, opacity: 1, filter: "blur(0px)" }}
             transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
-            src="/profile_minimal.png"
-            alt="Osman Metin Kaya — silhouette portrait"
+            src="/profile.jpg"
+            alt="Osman Metin Kaya — portrait"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover grayscale mix-blend-screen"
+            className="w-full h-full object-cover"
           />
         </motion.div>
 

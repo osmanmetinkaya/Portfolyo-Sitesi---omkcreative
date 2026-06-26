@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import Footer from "./Footer";
 import { useI18n } from "../i18n";
+import { serviceShowcase } from "../data/showcase";
 
 interface Props {
   id: number;
@@ -17,10 +18,10 @@ export default function ServiceDetail({ id, onBack }: Props) {
     subtitle: t(`service_detail_${id + 1}_subtitle` as any),
     desc: t(`service_detail_${id + 1}_desc` as any),
     tags: [
-      ["Blender", "ZBrush", "Substance Painter", "Maya"],
-      ["Unreal Engine", "Octane Render", "V-Ray", "Cinema4D"],
-      ["Illustrator", "Photoshop", "Figma", "Typography"],
-      ["Concept Art", "Digital Painting", "Storyboard", "Matte Painting"]
+      ["Blender", "AutoCAD"],
+      ["Blender", "AutoCAD", "Adobe Illustrator"],
+      ["Adobe Illustrator", "Adobe Photoshop"],
+      ["Blender", "Adobe Illustrator", "Adobe Photoshop"]
     ][id] || []
   };
 
@@ -50,7 +51,7 @@ export default function ServiceDetail({ id, onBack }: Props) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="min-h-screen w-full relative z-[60]"
+      className="min-h-[100dvh] w-full relative z-[60]"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       <nav className="fixed top-4 sm:top-6 md:top-8 left-0 w-full z-[70] px-4 sm:px-6 md:px-12 flex justify-between items-center pointer-events-none">
@@ -120,16 +121,16 @@ export default function ServiceDetail({ id, onBack }: Props) {
         <div className="pt-16 border-t" style={{ borderColor: 'var(--border-faint)' }}>
           <h2 className="text-[11px] sm:text-xs uppercase tracking-[0.4em] font-mono opacity-40 mb-12">{t('service_detail_references')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8">
-            {[...Array(4)].map((_, i) => (
+            {(serviceShowcase[id]?.refs ?? []).map((src, i) => (
               <motion.div
-                key={i}
+                key={src}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8, delay: i * 0.1 }}
-                className="aspect-[4/3] rounded-2xl overflow-hidden relative group cursor-pointer"
+                className="aspect-video rounded-2xl overflow-hidden relative group cursor-pointer"
               >
-                <img src={`https://picsum.photos/seed/servicedetailx${id}${i}/640/512`} alt={`${data.title} Work ${i + 1}`} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                <img src={src} alt={`${data.title} ${i + 1}`} loading="lazy" decoding="async" className="w-full h-full object-cover grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
                 <div className="absolute inset-0 rounded-2xl pointer-events-none" style={{ border: '1px solid var(--border-faint)' }} />
                 <div className="absolute bottom-6 left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                   <p className="text-[10px] uppercase tracking-widest font-mono drop-shadow-md" style={{ color: 'var(--text-color)' }}>{t('service_detail_work')} {i + 1}</p>

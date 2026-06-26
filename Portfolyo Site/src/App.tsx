@@ -1,6 +1,6 @@
 import { useState, useEffect, Suspense } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'motion/react';
-import { Sun, Moon, Globe } from 'lucide-react';
+import { Sun, Moon, Globe, Menu, X } from 'lucide-react';
 import Lenis from 'lenis';
 import { Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 
@@ -29,7 +29,7 @@ function NotFoundRoute() {
   const { t } = useI18n();
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center text-center px-6"
+      className="min-h-[100dvh] flex flex-col items-center justify-center text-center px-6"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       <h1 className="text-3xl sm:text-5xl font-light tracking-tight mb-4">404</h1>
@@ -58,6 +58,7 @@ const readStoredTheme = (): 'dark' | 'light' => {
 
 export default function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>(readStoredTheme);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -135,17 +136,78 @@ export default function App() {
     { name: t('nav_contact'), to: '/#iletisim' },
   ];
 
+  // Hem masaüstü kapsülü hem mobil menü aynı yönlendirme mantığını kullanır.
+  const handleNavClick = (to: string) => {
+    setMenuOpen(false);
+    if (to.startsWith('/#')) {
+      if (location.pathname !== '/') {
+        navigate(to);
+        return;
+      }
+      const hash = to.slice(2);
+      const el = document.getElementById(hash);
+      const lenis = (window as any).lenis;
+      if (hash === 'projeler') {
+        if (lenis) {
+          lenis.scrollTo(window.innerHeight, {
+            duration: 2.5,
+            offset: 0,
+            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+          });
+        } else if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      } else if (hash === 'iletisim') {
+        document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
+      } else if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      navigate(to);
+    }
+  };
+
+  // Rota değişince mobil menüyü kapat
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
   return (
     <div className="relative w-full transition-colors duration-500">
       {/* Top-Right Controls */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        className="fixed right-4 sm:right-6 md:right-8 z-50 flex items-center gap-2 sm:gap-3"
+        className="fixed right-4 sm:right-6 md:right-8 z-[85] flex items-center gap-2 sm:gap-3"
         style={{
           top: 'max(1rem, env(safe-area-inset-top))',
         }}
       >
+        <motion.button
+          onClick={() => setMenuOpen((v) => !v)}
+          whileTap={{ scale: 0.95 }}
+          aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
+          aria-expanded={menuOpen}
+          className="lg:hidden min-w-[44px] min-h-[44px] p-2.5 sm:p-3 rounded-full border-[2pt] backdrop-blur-md transition-all duration-500 flex items-center justify-center"
+          style={{
+            borderColor: 'var(--border-color)',
+            color: 'var(--text-color)',
+            backgroundColor: 'var(--glass-bg)',
+          }}
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={menuOpen ? 'x' : 'menu'}
+              initial={{ rotate: -90, opacity: 0 }}
+              animate={{ rotate: 0, opacity: 1 }}
+              exit={{ rotate: 90, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              {menuOpen ? <X size={18} strokeWidth={2.5} /> : <Menu size={18} strokeWidth={2.5} />}
+            </motion.div>
+          </AnimatePresence>
+        </motion.button>
+
         <motion.button
           onClick={toggleLang}
           whileHover={{ scale: 1.05 }}
@@ -227,61 +289,34 @@ export default function App() {
         </motion.div>
       )}
 
-      {/* Floating Glass Capsule Header */}
+      {/* Floating Glass Capsule Header — yalnızca geniş ekranda; küçük ekranda
+          logo + sağdaki kontrollerle çakışmaması için hamburger menüye düşer. */}
       <header
-        className="fixed left-1/2 -translate-x-1/2 z-[80] w-auto max-w-[calc(100vw-7rem)] sm:max-w-[calc(100vw-3rem)] md:max-w-[600px]"
+        className="hidden lg:block fixed left-1/2 -translate-x-1/2 z-[80] w-auto max-w-[600px]"
         style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
       >
         <motion.div
           initial={{ y: -20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="flex items-center justify-center px-3 sm:px-6 md:px-16 lg:px-24 py-2 sm:py-3 md:py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
+          className="flex items-center justify-center px-16 lg:px-24 py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
           style={{
             backgroundColor: 'var(--glass-bg)',
             backdropFilter: 'blur(30px)',
             border: '1px solid var(--glass-stroke)',
           }}
         >
-          <nav className="flex items-center justify-center gap-2.5 sm:gap-6 md:gap-12 lg:gap-16 flex-nowrap w-full">
+          <nav className="flex items-center justify-center gap-12 lg:gap-16 flex-nowrap w-full">
             {navItems.map((item) => (
               <motion.button
                 key={item.to}
-                onClick={() => {
-                  if (item.to.startsWith('/#')) {
-                    if (location.pathname !== '/') {
-                      navigate(item.to);
-                    } else {
-                      // zaten home'dayız, sadece scroll
-                      const hash = item.to.slice(2);
-                      const el = document.getElementById(hash);
-                      const lenis = (window as any).lenis;
-                      if (hash === 'projeler') {
-                        if (lenis) {
-                          lenis.scrollTo(window.innerHeight, {
-                            duration: 2.5,
-                            offset: 0,
-                            easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-                          });
-                        } else if (el) {
-                          el.scrollIntoView({ behavior: 'smooth' });
-                        }
-                      } else if (hash === 'iletisim') {
-                        document.querySelector('footer')?.scrollIntoView({ behavior: 'smooth' });
-                      } else if (el) {
-                        el.scrollIntoView({ behavior: 'smooth' });
-                      }
-                    }
-                  } else {
-                    navigate(item.to);
-                  }
-                }}
+                onClick={() => handleNavClick(item.to)}
                 whileHover={{
                   scale: 1.1,
                   filter: 'brightness(1.3) drop-shadow(0 0 10px var(--glow-color))',
                 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="glossy-text text-[10px] sm:text-[13px] md:text-base tracking-[0.02em] sm:tracking-[0.04em] font-semibold block whitespace-nowrap bg-transparent border-none cursor-pointer"
+                className="glossy-text text-base tracking-[0.04em] font-semibold block whitespace-nowrap bg-transparent border-none cursor-pointer"
                 style={{ textShadow: '0 1px 1px rgba(0,0,0,0.1)' }}
               >
                 {item.name}
@@ -290,6 +325,46 @@ export default function App() {
           </nav>
         </motion.div>
       </header>
+
+      {/* Mobil / tablet açılır menü (lg altında) */}
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            {/* Dışarı tıklayınca kapatma katmanı */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMenuOpen(false)}
+              className="lg:hidden fixed inset-0 z-[75]"
+            />
+            <motion.nav
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:hidden fixed right-4 sm:right-6 z-[78] w-[min(72vw,260px)] rounded-3xl shadow-2xl overflow-hidden flex flex-col p-2"
+              style={{
+                top: 'calc(max(1rem, env(safe-area-inset-top)) + 4rem)',
+                backgroundColor: 'var(--glass-bg)',
+                backdropFilter: 'blur(30px)',
+                border: '1px solid var(--glass-stroke)',
+              }}
+            >
+              {navItems.map((item) => (
+                <button
+                  key={item.to}
+                  onClick={() => handleNavClick(item.to)}
+                  className="glossy-text text-left text-base font-semibold tracking-[0.04em] px-4 py-3 rounded-2xl bg-transparent border-none cursor-pointer transition-colors duration-300 hover:bg-[color:var(--project-hover)]"
+                >
+                  {item.name}
+                </button>
+              ))}
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
 
       <Suspense fallback={<RouteFallback />}>
         <AnimatePresence mode="wait">

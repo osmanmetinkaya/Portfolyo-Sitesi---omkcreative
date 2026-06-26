@@ -6,6 +6,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import Footer from "./Footer";
 import { useI18n } from "../i18n";
+import { galleryShowcase } from "../data/showcase";
 
 interface GalleryProps {
   onBack: () => void;
@@ -17,55 +18,6 @@ const Gallery = ({ onBack }: GalleryProps) => {
   const backButtonPointerEvents = useTransform(scrollY, [0, 100], ["auto", "none"]);
   const { t } = useI18n();
 
-  const galleryImages = [
-    { seed: "gal1", size: "tall", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "abstract flow" },
-    { seed: "gal2", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "minimal structure" },
-    { seed: "gal3", size: "wide", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-2", title: "light play" },
-    { seed: "gal4", size: "standard-portrait", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "urban geometry" },
-    { seed: "gal5", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "nature essence" },
-    { seed: "gal6", size: "standard-landscape", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-1", title: "digital dream" },
-    { seed: "gal7", size: "tall", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "texture study" },
-    { seed: "gal8", size: "square", type: "square", span: "", spanDesktop: "row-span-2 col-span-2", title: "cosmic void" },
-    { seed: "gal9", size: "wide", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-2", title: "organic form" },
-    { seed: "gal10", size: "standard-portrait", type: "portrait", span: "", spanDesktop: "row-span-1 col-span-1", title: "future vision" },
-    { seed: "gal11", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "shadow dance" },
-    { seed: "gal12", size: "standard-landscape", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-2", title: "color burst" },
-    { seed: "gal13", size: "tall", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "ethereal mist" },
-    { seed: "gal14", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "geometric shift" },
-    { seed: "gal15", size: "wide", type: "landscape", span: "", spanDesktop: "row-span-2 col-span-2", title: "silent echo" },
-    { seed: "gal16", size: "standard-portrait", type: "portrait", span: "", spanDesktop: "row-span-1 col-span-1", title: "vibrant pulse" },
-    { seed: "gal17", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "monolith" },
-    { seed: "gal18", size: "standard-landscape", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-1", title: "fluid motion" },
-    { seed: "gal19", size: "tall", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "stellar dust" },
-    { seed: "gal20", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "hidden path" },
-    { seed: "gal21", size: "wide", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-2", title: "prismatic" },
-    { seed: "gal22", size: "standard-portrait", type: "portrait", span: "row-span-2", spanDesktop: "row-span-2 col-span-1", title: "ancient whisper" },
-    { seed: "gal23", size: "square", type: "square", span: "", spanDesktop: "row-span-1 col-span-1", title: "neon nights" },
-    { seed: "gal24", size: "standard-landscape", type: "landscape", span: "", spanDesktop: "row-span-1 col-span-1", title: "zenith" },
-  ];
-
-  const getImageDimensions = (size: string) => {
-    switch(size) {
-      case 'tall': return '600/1000';
-      case 'standard-portrait': return '600/800';
-      case 'wide': return '1000/600';
-      case 'standard-landscape': return '800/600';
-      case 'square': return '600/600';
-      default: return '600/600';
-    }
-  };
-
-  const getSpanClass = (img: typeof galleryImages[0]) => {
-    const mobileSpan = img.span || '';
-    const desktopSpan = img.spanDesktop || '';
-    
-    if (!mobileSpan && !desktopSpan) return '';
-    if (!mobileSpan) return `sm:${desktopSpan.split(' ').join(' sm:')}`;
-    if (!desktopSpan) return mobileSpan;
-    
-    return `${mobileSpan} sm:${desktopSpan.split(' ').join(' sm:')}`;
-  };
-
   return (
     <motion.div
       key="gallery-page"
@@ -73,7 +25,7 @@ const Gallery = ({ onBack }: GalleryProps) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
-      className="min-h-screen w-full relative z-[60]"
+      className="min-h-[100dvh] w-full relative z-[60]"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       {/* Navigation */}
@@ -110,30 +62,39 @@ const Gallery = ({ onBack }: GalleryProps) => {
             </h1>
           </motion.div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 grid-flow-dense gap-3 sm:gap-3 md:gap-4">
-            {galleryImages.map((img, index) => (
-              <motion.div
-                key={img.seed}
-                initial={{ opacity: 0, scale: 0.98 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.03, duration: 0.6 }}
-                className={`relative group overflow-hidden rounded-lg sm:rounded-xl md:rounded-2xl ${img.spanDesktop}`}
-              >
-                <img
-                  src={`https://picsum.photos/seed/${img.seed}/${getImageDimensions(img.size)}`}
-                  alt={img.title}
-                  referrerPolicy="no-referrer"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--overlay-gradient-from)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-3 sm:p-4 md:p-6">
-                  <span className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] opacity-60 mb-0.5 sm:mb-1">{img.type}</span>
-                  <h3 className="text-sm sm:text-base md:text-xl font-light tracking-tight">{img.title}</h3>
-                </div>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 grid-flow-dense auto-rows-[110px] sm:auto-rows-[150px] lg:auto-rows-[180px] gap-2 sm:gap-3 md:gap-4">
+            {galleryShowcase.map((img, index) => {
+              const span =
+                img.shape === 'big'
+                  ? 'col-span-2 row-span-2'
+                  : img.shape === 'wide'
+                    ? 'col-span-2 row-span-1'
+                    : img.shape === 'tall'
+                      ? 'col-span-1 row-span-2'
+                      : 'col-span-1 row-span-1';
+              return (
+                <motion.div
+                  key={img.src}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: (index % 6) * 0.05, duration: 0.6 }}
+                  className={`relative group overflow-hidden rounded-lg sm:rounded-xl md:rounded-2xl ${span}`}
+                >
+                  <img
+                    src={img.src}
+                    alt={`${img.tag} — ${img.title}`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--overlay-gradient-from)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-3 sm:p-4 md:p-6">
+                    <span className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] opacity-60 mb-0.5 sm:mb-1">{img.tag}</span>
+                    <h3 className="text-sm sm:text-base md:text-xl font-light tracking-tight">{img.title}</h3>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </main>

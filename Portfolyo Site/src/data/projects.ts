@@ -16,8 +16,11 @@ export const projects: ProjectMeta[] = [
   { id: 6,  slug: 'tcl-mandarin',           cover: '/1000x200px/slider-1000x200pxskoda-trbzn.jpg' },
   { id: 7,  slug: 'xiaomi-rn15',            cover: '/1000x200px/slider-1000x200pxskoda-trbzn2.jpg' },
   { id: 8,  slug: 'turkcell-5g',            cover: '/1000x200px/slider-1000x200pxtcell-5g.jpg' },
-  { id: 9,  slug: 'navee-sahne',            cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },
-  { id: 10, slug: 'xiaomi-redmi-note-15',   cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
+  { id: 9,  slug: 'bioxcin',                cover: '/1000x200px/slider-1000x200pxtcl-iffalcon.jpg' },
+  { id: 10, slug: 'turkcell-hbomax',        cover: '/1000x200px/slider-1000x200pxxiaomi-rn15.jpg' },
+  { id: 11, slug: 'skoda-trabzon-aracsergi', cover: '/projects/skoda-trabzon-aracsergi/str-wide.jpg' },
+  { id: 12, slug: 'navee-lansman',          cover: '/projects/navee/nv-033.jpg' },
+  { id: 13, slug: 'turkcell-pasaj-stant',   cover: '/projects/turkcell-pasaj-stant/pasaj-front-wide.jpg' },
 ];
 
 export const findProjectBySlug = (slug: string): ProjectMeta | undefined =>

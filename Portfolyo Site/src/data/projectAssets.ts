@@ -124,6 +124,122 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 8 — Turkcell 5G Lansmanı İç İletişim Etkinliği (slug: turkcell-5g) — 16:9 render'lar
+  8: {
+    hero: '/projects/turkcell-5g/t5g-stage.jpg',
+    grid: ['/projects/turkcell-5g/t5g-exhibition.jpg', '/projects/turkcell-5g/t5g-photobooth.jpg'],
+    wide: '/projects/turkcell-5g/t5g-ledroom.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-5g/t5g-entrance.jpg',
+      '/projects/turkcell-5g/t5g-photowall.jpg',
+      '/projects/turkcell-5g/t5g-5gwall.jpg',
+      '/projects/turkcell-5g/t5g-gurur.jpg',
+      '/projects/turkcell-5g/t5g-atmosphere.jpg',
+    ],
+  },
+
+  // 9 — Bioxcin - Nutraxin Standı (slug: bioxcin) — 16:9 render'lar
+  9: {
+    hero: '/projects/bioxcin/biox-hero.jpg',
+    grid: ['/projects/bioxcin/biox-angle-bioxcin.jpg', '/projects/bioxcin/biox-corner.jpg'],
+    wide: '/projects/bioxcin/biox-front.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/bioxcin/biox-angle-nutraxin.jpg',
+      '/projects/bioxcin/biox-tower.jpg',
+      '/projects/bioxcin/biox-front2.jpg',
+    ],
+  },
+
+  // 10 — Turkcell TV+ × HBO Max Lansmanı (slug: turkcell-hbomax) — 16:9 render'lar
+  10: {
+    hero: '/projects/turkcell-hbomax/hbo-throne.jpg',
+    grid: ['/projects/turkcell-hbomax/hbo-friends.jpg', '/projects/turkcell-hbomax/hbo-harrypotter.jpg'],
+    wide: '/projects/turkcell-hbomax/hbo-entrance.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-hbomax/hbo-got-ruins.jpg',
+      '/projects/turkcell-hbomax/hbo-topview1.jpg',
+      '/projects/turkcell-hbomax/hbo-topview2.jpg',
+    ],
+  },
+
+  // 11 — Škoda Araç Sergi Alanı Tasarımı - Trabzon (slug: skoda-trabzon-aracsergi)
+  11: {
+    hero: '/projects/skoda-trabzon-aracsergi/str-hero.jpg',
+    grid: ['/projects/skoda-trabzon-aracsergi/str-car.jpg', '/projects/skoda-trabzon-aracsergi/str-interior.jpg'],
+    wide: '/projects/skoda-trabzon-aracsergi/str-wide.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/skoda-trabzon-aracsergi/str-establishing.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-angle.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-overview.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-angle.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-detail.jpg',
+    ],
+  },
+
+  // 12 — Navee Lansman Konsepti (slug: navee) — 16:9 render'lar (neredeyse tüm set)
+  12: {
+    hero: '/projects/navee/nv-030.jpg',
+    grid: ['/projects/navee/nv-018.jpg', '/projects/navee/nv-012.jpg'],
+    wide: '/projects/navee/nv-033.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/navee/nv-entrance.jpg',
+      '/projects/navee/nv-001.jpg',
+      '/projects/navee/nv-002.jpg',
+      '/projects/navee/nv-003.jpg',
+      '/projects/navee/nv-004.jpg',
+      '/projects/navee/nv-005.jpg',
+      '/projects/navee/nv-006.jpg',
+      '/projects/navee/nv-007.jpg',
+      '/projects/navee/nv-008.jpg',
+      '/projects/navee/nv-009.jpg',
+      '/projects/navee/nv-010.jpg',
+      '/projects/navee/nv-011.jpg',
+      '/projects/navee/nv-013.jpg',
+      '/projects/navee/nv-014.jpg',
+      '/projects/navee/nv-015.jpg',
+      '/projects/navee/nv-016.jpg',
+      '/projects/navee/nv-017.jpg',
+      '/projects/navee/nv-019.jpg',
+      '/projects/navee/nv-020.jpg',
+      '/projects/navee/nv-021.jpg',
+      '/projects/navee/nv-022.jpg',
+      '/projects/navee/nv-023.jpg',
+      '/projects/navee/nv-024.jpg',
+      '/projects/navee/nv-025.jpg',
+      '/projects/navee/nv-026.jpg',
+      '/projects/navee/nv-027.jpg',
+      '/projects/navee/nv-028.jpg',
+      '/projects/navee/nv-029.jpg',
+      '/projects/navee/nv-031.jpg',
+      '/projects/navee/nv-032.jpg',
+      '/projects/navee/nv-034.jpg',
+      '/projects/navee/nv-035.jpg',
+      '/projects/navee/nv-036.jpg',
+      '/projects/navee/nv-topview.jpg',
+    ],
+  },
+
+  // 13 — Turkcell Pasaj Stant Tasarımı (slug: turkcell-pasaj-stant) — 3x3 stant
+  13: {
+    hero: '/projects/turkcell-pasaj-stant/pasaj-hero.jpg',
+    grid: ['/projects/turkcell-pasaj-stant/pasaj-wheel.jpg', '/projects/turkcell-pasaj-stant/pasaj-interior.jpg'],
+    wide: '/projects/turkcell-pasaj-stant/pasaj-front-wide.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-pasaj-stant/pasaj-front.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-cafe-corner.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-enjoy.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-products.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-side.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-cafe.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

@@ -51,7 +51,7 @@ export default function ServiceDetail({ id, onBack }: Props) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="min-h-screen w-full relative z-[60]"
+      className="min-h-[100dvh] w-full relative z-[60]"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       <nav className="fixed top-4 sm:top-6 md:top-8 left-0 w-full z-[70] px-4 sm:px-6 md:px-12 flex justify-between items-center pointer-events-none">

@@ -57,7 +57,7 @@ export default function Visuals3DPage({ id, onBack }: Props) {
       </motion.button>
 
       {/* Karşılama Alanı: Arkada Sabit (Sticky Parallax Etkisi) */}
-      <div className="sticky top-0 w-full h-screen flex flex-col items-center justify-center z-0 overflow-hidden">
+      <div className="sticky top-0 w-full h-[100svh] flex flex-col items-center justify-center z-0 overflow-hidden">
         {/* CSS Tabanlı Anında Yüklenen Zemin (Gecikme Yapmaz) */}
         <div className="absolute inset-0">
           <div className="absolute inset-0" style={{ backgroundColor: 'var(--bg-color)' }} />
@@ -96,7 +96,7 @@ export default function Visuals3DPage({ id, onBack }: Props) {
       </div>
 
       {/* Kaydırılabilir Model Viewport Alanı (Yukarıdaki alanın üzerine biner) */}
-      <div className="relative w-full h-screen border-t border-[color:var(--border-color)] rounded-t-[2.5rem] sm:rounded-t-[4rem] shadow-[0_-20px_50px_var(--overlay-heavy)] z-10 flex flex-col" style={{ backgroundColor: 'var(--bg-color)' }}>
+      <div className="relative w-full h-[100svh] border-t border-[color:var(--border-color)] rounded-t-[2.5rem] sm:rounded-t-[4rem] shadow-[0_-20px_50px_var(--overlay-heavy)] z-10 flex flex-col" style={{ backgroundColor: 'var(--bg-color)' }}>
 
         <div className="flex-1 w-full relative pt-12 sm:pt-16 pb-8 border-b border-[color:var(--border-color)] overflow-hidden rounded-t-[2.5rem] sm:rounded-t-[4rem]">
           {/* Model Ekranı */}

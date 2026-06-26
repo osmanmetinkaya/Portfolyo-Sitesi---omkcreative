@@ -29,7 +29,7 @@ function NotFoundRoute() {
   const { t } = useI18n();
   return (
     <div
-      className="min-h-screen flex flex-col items-center justify-center text-center px-6"
+      className="min-h-[100dvh] flex flex-col items-center justify-center text-center px-6"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       <h1 className="text-3xl sm:text-5xl font-light tracking-tight mb-4">404</h1>
@@ -229,7 +229,7 @@ export default function App() {
 
       {/* Floating Glass Capsule Header */}
       <header
-        className="fixed left-1/2 -translate-x-1/2 z-[80] w-auto max-w-[calc(100vw-7rem)] sm:max-w-[calc(100vw-3rem)] md:max-w-[600px]"
+        className="fixed left-1/2 -translate-x-1/2 z-[80] w-auto max-w-[calc(100vw-1.5rem)] sm:max-w-[calc(100vw-3rem)] md:max-w-[600px]"
         style={{ top: 'max(1rem, env(safe-area-inset-top))' }}
       >
         <motion.div

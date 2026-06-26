@@ -26,7 +26,7 @@ export default class ErrorBoundary extends Component<Props, State> {
       if (this.props.fallback) return this.props.fallback;
       return (
         <div
-          className="min-h-screen flex flex-col items-center justify-center px-6 text-center"
+          className="min-h-[100dvh] flex flex-col items-center justify-center px-6 text-center"
           style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
         >
           <h1 className="text-2xl sm:text-4xl font-light tracking-tight mb-4">

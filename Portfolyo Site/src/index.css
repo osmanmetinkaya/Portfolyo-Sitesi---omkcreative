@@ -289,3 +289,14 @@
     .marquee-rtl { animation-duration: 96s; }
   }
 }
+
+/* Dokunmatik cihazlarda hover yok — grayscale + hover:grayscale-0 deseni
+   tüm görselleri telefonda gri/soluk bırakır. Touch'ta renkli ve tam opak
+   göster. Bilinçli duotone portre (mix-blend-screen) hariç tutulur.
+   Layer dışı tanımlı; Tailwind utility'lerini cascade'te geçer. */
+@media (hover: none) {
+  img.grayscale:not(.mix-blend-screen) {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+}

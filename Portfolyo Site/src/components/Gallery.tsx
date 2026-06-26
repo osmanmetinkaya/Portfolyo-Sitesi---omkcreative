@@ -25,7 +25,7 @@ const Gallery = ({ onBack }: GalleryProps) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
-      className="min-h-screen w-full relative z-[60]"
+      className="min-h-[100dvh] w-full relative z-[60]"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
       {/* Navigation */}

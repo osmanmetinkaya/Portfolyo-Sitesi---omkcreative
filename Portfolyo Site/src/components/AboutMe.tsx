@@ -28,7 +28,7 @@ export default function AboutMe({ onBack, onExploreProjects }: { onBack?: () => 
         </button>
       </div>
 
-      <div className="max-w-[1400px] mx-auto w-full min-h-screen relative flex items-center">
+      <div className="max-w-[1400px] mx-auto w-full min-h-[100dvh] relative flex items-center">
 
         {/* Floating Asymmetric Image */}
         <motion.div

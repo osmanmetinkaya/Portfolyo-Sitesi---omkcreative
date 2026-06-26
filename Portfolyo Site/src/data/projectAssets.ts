@@ -139,6 +139,19 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 9 — Bioxcin - Nutraxin Standı (slug: bioxcin) — 16:9 render'lar
+  9: {
+    hero: '/projects/bioxcin/biox-hero.jpg',
+    grid: ['/projects/bioxcin/biox-angle-bioxcin.jpg', '/projects/bioxcin/biox-corner.jpg'],
+    wide: '/projects/bioxcin/biox-front.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/bioxcin/biox-angle-nutraxin.jpg',
+      '/projects/bioxcin/biox-tower.jpg',
+      '/projects/bioxcin/biox-front2.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

@@ -224,6 +224,22 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 13 — Turkcell Pasaj Stant Tasarımı (slug: turkcell-pasaj-stant) — 3x3 stant
+  13: {
+    hero: '/projects/turkcell-pasaj-stant/pasaj-hero.jpg',
+    grid: ['/projects/turkcell-pasaj-stant/pasaj-wheel.jpg', '/projects/turkcell-pasaj-stant/pasaj-interior.jpg'],
+    wide: '/projects/turkcell-pasaj-stant/pasaj-front-wide.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-pasaj-stant/pasaj-front.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-cafe-corner.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-enjoy.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-products.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-side.jpg',
+      '/projects/turkcell-pasaj-stant/pasaj-cafe.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

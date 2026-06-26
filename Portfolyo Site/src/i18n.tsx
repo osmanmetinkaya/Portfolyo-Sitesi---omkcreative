@@ -137,6 +137,15 @@ const translations = {
     project_11_story: 'Škoda\'nın Trabzon\'daki araç sergisi için açık alanda kurulan bir teşhir ve deneyim alanı tasarladım. Markanın yeşil-doğal kimliğini ahşap dokular ve modüler bir çatı kurgusuyla buluşturarak; araçların öne çıktığı, ziyaretçinin rahatça gezinebildiği bir sahne oluşturdum. Aynı alan için biri kapalı ahşap pavilyon, diğeri açık hava çadır kurgusu olmak üzere iki ayrı konsept geliştirdim.',
     project_11_main: 'Araçların kahraman olduğu, doğal ve modüler bir açık alan teşhir kurgusu.',
     project_11_vision: 'Škoda\'nın araç gamını, markanın doğal kimliğiyle uyumlu davetkâr bir sergi atmosferinde sunmak.',
+    project_12_title: 'Navee Lansman Konsepti',
+    project_12_date: '',
+    project_12_location: 'Portaxe',
+    project_12_tagline: 'Lansman Konsepti & 3D Tasarım',
+    project_12_role: 'Lansman Konsepti, Deneyim Tasarımı, 3D Modelleme, Mekan Tasarımı',
+    project_12_tech: 'Blender, AutoCAD, Adobe Illustrator, Adobe Photoshop',
+    project_12_story: 'Navee\'nin "Momentum Starsphere" temalı scooter lansmanı için bütünsel bir deneyim alanı tasarladım. Giriş takından deneyim parkuruna, scooter teşhir kafeslerinden ana sahneye kadar mekânı baştan sona bu anlatı etrafında kurguladım. Markanın siyah-turuncu enerjisini ve hız hissini her köşede yaşatan, ziyaretçiyi adım adım içine alan bir kurgu hedefledim.',
+    project_12_main: 'Hareketin ve hızın enerjisini her köşede hissettiren temalı bir lansman deneyimi.',
+    project_12_vision: 'Navee\'nin yeni serisini, markanın dinamik kimliğiyle uyumlu kreatif bir lansman atmosferinde tanıtmak.',
     project_detail_label: 'proje',
     project_digital_exp: 'dijital deneyim & 3D sanat',
     project_story_title: 'hikaye',
@@ -362,6 +371,15 @@ const translations = {
     project_11_story: 'For Škoda\'s vehicle showcase in Trabzon, I designed an open-air display and experience area. Bringing the brand\'s green, natural identity together with wood textures and a modular roof structure, I created a stage where the vehicles take the lead and visitors can wander freely. For the same area I developed two distinct concepts — one an enclosed wooden pavilion, the other an open-air tent setup.',
     project_11_main: 'A natural, modular open-air display where the vehicles are the heroes.',
     project_11_vision: 'To present Škoda\'s vehicle range within an inviting showcase atmosphere that matches the brand\'s natural identity.',
+    project_12_title: 'Navee Launch Concept',
+    project_12_date: '',
+    project_12_location: 'Portaxe',
+    project_12_tagline: 'Launch Concept & 3D Design',
+    project_12_role: 'Launch Concept, Experience Design, 3D Modeling, Space Design',
+    project_12_tech: 'Blender, AutoCAD, Adobe Illustrator, Adobe Photoshop',
+    project_12_story: 'For Navee\'s "Momentum Starsphere"-themed scooter launch, I designed a holistic experience space. From the entrance arch to the experience parkour, from scooter display cages to the main stage, I built the venue end to end around this narrative. I aimed for a setup that conveys the brand\'s black-and-orange energy and sense of speed at every corner, drawing the visitor in step by step.',
+    project_12_main: 'A themed launch experience that makes the energy of motion and speed felt at every corner.',
+    project_12_vision: 'To introduce Navee\'s new series within a creative launch atmosphere that matches the brand\'s dynamic identity.',
     project_detail_label: 'project',
     project_digital_exp: 'digital experience & 3d art',
     project_story_title: 'story',
@@ -491,7 +509,12 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const t = (key: TranslationKey): string => {
-    return translations[lang][key] || translations.tr[key] || key;
+    // Tanımlı boş string ('') değerini boş döndür — '|| fallback' kullanırsak
+    // boş bir alan (ör. tarihi olmayan proje) anahtarın kendisini gösterirdi.
+    const v = translations[lang][key];
+    if (v !== undefined) return v;
+    const fallback = translations.tr[key];
+    return fallback !== undefined ? fallback : key;
   };
 
   return (

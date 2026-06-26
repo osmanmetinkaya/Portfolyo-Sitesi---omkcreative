@@ -6,6 +6,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import Footer from "./Footer";
 import { useI18n } from "../i18n";
+import { serviceShowcase } from "../data/showcase";
 
 interface ServicesProps {
   onBack: () => void;
@@ -19,26 +20,10 @@ const Services = ({ onBack, onSelectService }: ServicesProps) => {
   const { t } = useI18n();
 
   const services = [
-    {
-      title: t('service_1_title'),
-      description: t('service_1_desc'),
-      image: "https://picsum.photos/seed/3dmod/512/640"
-    },
-    {
-      title: t('service_2_title'),
-      description: t('service_2_desc'),
-      image: "https://picsum.photos/seed/3dspace/512/640"
-    },
-    {
-      title: t('service_3_title'),
-      description: t('service_3_desc'),
-      image: "https://picsum.photos/seed/graphic/512/640"
-    },
-    {
-      title: t('service_4_title'),
-      description: t('service_4_desc'),
-      image: "https://picsum.photos/seed/concept/512/640"
-    }
+    { title: t('service_1_title'), description: t('service_1_desc'), image: serviceShowcase[0].hero },
+    { title: t('service_2_title'), description: t('service_2_desc'), image: serviceShowcase[1].hero },
+    { title: t('service_3_title'), description: t('service_3_desc'), image: serviceShowcase[2].hero },
+    { title: t('service_4_title'), description: t('service_4_desc'), image: serviceShowcase[3].hero },
   ];
 
   return (

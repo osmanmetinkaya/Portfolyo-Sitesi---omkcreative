@@ -124,6 +124,21 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 8 — Turkcell 5G Lansmanı İç İletişim Etkinliği (slug: turkcell-5g) — 16:9 render'lar
+  8: {
+    hero: '/projects/turkcell-5g/t5g-stage.jpg',
+    grid: ['/projects/turkcell-5g/t5g-exhibition.jpg', '/projects/turkcell-5g/t5g-photobooth.jpg'],
+    wide: '/projects/turkcell-5g/t5g-ledroom.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/turkcell-5g/t5g-entrance.jpg',
+      '/projects/turkcell-5g/t5g-photowall.jpg',
+      '/projects/turkcell-5g/t5g-5gwall.jpg',
+      '/projects/turkcell-5g/t5g-gurur.jpg',
+      '/projects/turkcell-5g/t5g-atmosphere.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

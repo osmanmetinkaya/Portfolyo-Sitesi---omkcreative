@@ -165,6 +165,21 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 11 — Škoda Araç Sergi Alanı Tasarımı - Trabzon (slug: skoda-trabzon-aracsergi)
+  11: {
+    hero: '/projects/skoda-trabzon-aracsergi/str-hero.jpg',
+    grid: ['/projects/skoda-trabzon-aracsergi/str-car.jpg', '/projects/skoda-trabzon-aracsergi/str-interior.jpg'],
+    wide: '/projects/skoda-trabzon-aracsergi/str-wide.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/skoda-trabzon-aracsergi/str-establishing.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-angle.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-overview.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-angle.jpg',
+      '/projects/skoda-trabzon-aracsergi/str-outdoor-detail.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

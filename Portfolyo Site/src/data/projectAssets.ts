@@ -240,6 +240,20 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 14 — Kärcher Stant Tasarımı (slug: karcher-stant) — modüler, dönen zeminli AVM standı
+  14: {
+    hero: '/projects/karcher-stant/kar-hero.jpg',
+    grid: ['/projects/karcher-stant/kar-bath.jpg', '/projects/karcher-stant/kar-kitchen.jpg'],
+    wide: '/projects/karcher-stant/kar-topview.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/karcher-stant/kar-hero.jpg',
+      '/projects/karcher-stant/kar-bath.jpg',
+      '/projects/karcher-stant/kar-kitchen.jpg',
+      '/projects/karcher-stant/kar-topview.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

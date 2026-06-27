@@ -148,10 +148,6 @@ export default function HomePage() {
                     const proj = projects.find((x) => x.id === id);
                     if (proj) navigate(`/work/${proj.slug}`);
                   }}
-                  onSelect3D={(id) => {
-                    const proj = projects.find((x) => x.id === id);
-                    if (proj) navigate(`/work/${proj.slug}/visuals`);
-                  }}
                 />
               ))}
             </div>

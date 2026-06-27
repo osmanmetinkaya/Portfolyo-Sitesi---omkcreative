@@ -36,7 +36,6 @@ const translations = {
     // Projects
     projects_heading: 'çalışmalar',
     project_label: 'proje',
-    project_3d_label: '3d görseller',
 
     // Per-project data
     project_1_title: 'Škoda Zamanı',
@@ -233,19 +232,6 @@ const translations = {
     footer_privacy: 'gizlilik politikası',
     footer_cookies: 'çerezler',
 
-    // 3D Visuals Page
-    visuals3d_back: 'projeler',
-    visuals3d_project_label: 'proje',
-    visuals3d_suffix: '· 3d görseller',
-    visuals3d_line1: 'deneyimin',
-    visuals3d_line2: '3 boyutlu',
-    visuals3d_line3: 'hali',
-    visuals3d_scroll: 'aşağıya kaydırın',
-    visuals3d_view_label: 'mevcut görünüm',
-    visuals3d_view_title: 'eş zamanlı render',
-    visuals3d_controls_label: 'kontroller',
-    visuals3d_controls_desc: 'fareniz ile basılı tutup çevirin',
-
     // 404
     not_found_message: 'sayfa bulunamadı.',
     not_found_home: 'anasayfa',
@@ -253,7 +239,6 @@ const translations = {
     // Project gallery a11y
     project_gallery_prev: 'önceki görsel',
     project_gallery_next: 'sonraki görsel',
-    project_3d_view: '3d görseli aç',
 
     // SEO
     seo_home_description: 'omk. — İstanbul merkezli bağımsız tasarım stüdyosu. 3D modelleme, mekan tasarımı, grafik ve konsept çalışmaları. Osman Metin Kaya tarafından kurgulanan görsel deneyimler.',
@@ -279,7 +264,6 @@ const translations = {
     // Projects
     projects_heading: 'works',
     project_label: 'project',
-    project_3d_label: '3d visuals',
 
     // Per-project data
     project_1_title: 'Škoda Zamanı',
@@ -476,19 +460,6 @@ const translations = {
     footer_privacy: 'privacy policy',
     footer_cookies: 'cookies',
 
-    // 3D Visuals Page
-    visuals3d_back: 'projects',
-    visuals3d_project_label: 'project',
-    visuals3d_suffix: '· 3d views',
-    visuals3d_line1: 'experience',
-    visuals3d_line2: 'in 3',
-    visuals3d_line3: 'dimensions',
-    visuals3d_scroll: 'scroll down',
-    visuals3d_view_label: 'current view',
-    visuals3d_view_title: 'real-time render',
-    visuals3d_controls_label: 'controls',
-    visuals3d_controls_desc: 'click and drag to rotate',
-
     // 404
     not_found_message: 'page not found.',
     not_found_home: 'home',
@@ -496,7 +467,6 @@ const translations = {
     // Project gallery a11y
     project_gallery_prev: 'previous image',
     project_gallery_next: 'next image',
-    project_3d_view: 'open 3d view',
 
     // SEO
     seo_home_description: 'omk. — Istanbul-based independent design studio. 3D modeling, spatial design, graphic and concept work by Osman Metin Kaya.',

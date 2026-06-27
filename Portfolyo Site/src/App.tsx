@@ -8,7 +8,6 @@ import { useI18n } from './i18n';
 
 import HomePage from './routes/HomePage';
 import ProjectDetailRoute from './routes/ProjectDetailRoute';
-import Visuals3DRoute from './routes/Visuals3DRoute';
 import ServicesRoute from './routes/ServicesRoute';
 import ServiceDetailRoute from './routes/ServiceDetailRoute';
 import GalleryRoute from './routes/GalleryRoute';
@@ -371,7 +370,6 @@ export default function App() {
           <Routes location={location} key={location.pathname}>
             <Route path="/" element={<HomePage />} />
             <Route path="/work/:slug" element={<ProjectDetailRoute />} />
-            <Route path="/work/:slug/visuals" element={<Visuals3DRoute />} />
             <Route path="/services" element={<ServicesRoute />} />
             <Route path="/services/:slug" element={<ServiceDetailRoute />} />
             <Route path="/gallery" element={<GalleryRoute />} />

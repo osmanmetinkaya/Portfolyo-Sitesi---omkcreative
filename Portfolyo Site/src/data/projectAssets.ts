@@ -254,6 +254,20 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 15 — Kärcher Mobil Karavan - Kirli Köşe Challenge (slug: karcher-karavan-stant)
+  15: {
+    hero: '/projects/karcher-karavan-stant/kkc-hero.jpg',
+    grid: ['/projects/karcher-karavan-stant/kkc-rear.jpg', '/projects/karcher-karavan-stant/kkc-aerial.jpg'],
+    wide: '/projects/karcher-karavan-stant/kkc-open.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/karcher-karavan-stant/kkc-hero.jpg',
+      '/projects/karcher-karavan-stant/kkc-rear.jpg',
+      '/projects/karcher-karavan-stant/kkc-open.jpg',
+      '/projects/karcher-karavan-stant/kkc-aerial.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

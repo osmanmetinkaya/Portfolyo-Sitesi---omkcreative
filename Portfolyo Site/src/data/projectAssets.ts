@@ -268,6 +268,27 @@ export const projectAssets: Record<number, ProjectAssets> = {
     ],
   },
 
+  // 16 — Poco X8 Lansmanı (slug: pocox8-lansman) — 16:9 render'lar (tüm set)
+  16: {
+    hero: '/projects/pocox8-lansman/poco-stage.jpg',
+    grid: ['/projects/pocox8-lansman/poco-products.jpg', '/projects/pocox8-lansman/poco-gaming.jpg'],
+    wide: '/projects/pocox8-lansman/poco-entrance.jpg',
+    galleryAspect: 'landscape',
+    gallery: [
+      '/projects/pocox8-lansman/poco-01.jpg',
+      '/projects/pocox8-lansman/poco-02.jpg',
+      '/projects/pocox8-lansman/poco-04.jpg',
+      '/projects/pocox8-lansman/poco-05.jpg',
+      '/projects/pocox8-lansman/poco-07.jpg',
+      '/projects/pocox8-lansman/poco-08.jpg',
+      '/projects/pocox8-lansman/poco-09.jpg',
+      '/projects/pocox8-lansman/poco-10.jpg',
+      '/projects/pocox8-lansman/poco-11.jpg',
+      '/projects/pocox8-lansman/poco-14.jpg',
+      '/projects/pocox8-lansman/poco-topview.jpg',
+    ],
+  },
+
   // 2 — Škoda D Şarj Alanı Galataport (slug: skoda-d-galataport)
   2: {
     hero: '/projects/skoda-d-galataport/3.jpg',

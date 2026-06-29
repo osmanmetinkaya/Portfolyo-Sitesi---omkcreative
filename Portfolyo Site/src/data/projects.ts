@@ -23,6 +23,7 @@ export const projects: ProjectMeta[] = [
   { id: 13, slug: 'turkcell-pasaj-stant',   cover: '/projects/turkcell-pasaj-stant/pasaj-front-wide.jpg' },
   { id: 14, slug: 'karcher-stant',          cover: '/projects/karcher-stant/kar-hero.jpg' },
   { id: 15, slug: 'karcher-karavan-stant',  cover: '/projects/karcher-karavan-stant/kkc-hero.jpg' },
+  { id: 16, slug: 'pocox8-lansman',         cover: '/projects/pocox8-lansman/poco-entrance.jpg' },
 ];
 
 export const findProjectBySlug = (slug: string): ProjectMeta | undefined =>

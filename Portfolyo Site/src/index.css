@@ -15,6 +15,9 @@
   --border-color: rgba(240, 255, 194, 0.12);
   --glass-bg: rgba(240, 255, 194, 0.04);
   --glass-stroke: rgba(240, 255, 194, 0.10);
+  /* Nav/dil/tema pill dolgusu — arkadaki 3D hero içeriğinin sızıp harf gibi
+     görünmesini engelleyecek kadar opak (glass-bg fazla şeffaftı). bg rengi. */
+  --control-pill-bg: rgba(40, 57, 108, 0.82);
   --project-hover: rgba(240, 255, 194, 0.10);
   --shimmer-soft: rgba(240, 255, 194, 0.08);
   --shimmer-mid: rgba(240, 255, 194, 0.15);
@@ -54,6 +57,7 @@
   --border-color: rgba(40, 57, 108, 0.12);
   --glass-bg: rgba(40, 57, 108, 0.04);
   --glass-stroke: rgba(40, 57, 108, 0.10);
+  --control-pill-bg: rgba(240, 255, 194, 0.82);
   --project-hover: rgba(40, 57, 108, 0.08);
   --shimmer-soft: rgba(40, 57, 108, 0.06);
   --shimmer-mid: rgba(40, 57, 108, 0.10);

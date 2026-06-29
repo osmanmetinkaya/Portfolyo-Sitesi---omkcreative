@@ -191,7 +191,7 @@ export default function App() {
           style={{
             borderColor: 'var(--border-color)',
             color: 'var(--text-color)',
-            backgroundColor: 'var(--glass-bg)',
+            backgroundColor: 'var(--control-pill-bg)',
           }}
         >
           <AnimatePresence mode="wait" initial={false}>
@@ -216,7 +216,7 @@ export default function App() {
           style={{
             borderColor: 'var(--border-color)',
             color: 'var(--text-color)',
-            backgroundColor: 'var(--glass-bg)',
+            backgroundColor: 'var(--control-pill-bg)',
           }}
         >
           <AnimatePresence mode="wait">
@@ -245,7 +245,7 @@ export default function App() {
           style={{
             borderColor: 'var(--border-color)',
             color: 'var(--text-color)',
-            backgroundColor: 'var(--glass-bg)',
+            backgroundColor: 'var(--control-pill-bg)',
           }}
         >
           <AnimatePresence mode="wait">
@@ -300,7 +300,7 @@ export default function App() {
           transition={{ duration: 0.5, ease: 'easeOut' }}
           className="flex items-center justify-center px-16 lg:px-24 py-4 rounded-[100px] shadow-2xl transition-all duration-500 w-full"
           style={{
-            backgroundColor: 'var(--glass-bg)',
+            backgroundColor: 'var(--control-pill-bg)',
             backdropFilter: 'blur(30px)',
             border: '1px solid var(--glass-stroke)',
           }}
@@ -346,7 +346,7 @@ export default function App() {
               className="lg:hidden fixed right-4 sm:right-6 z-[78] w-[min(72vw,260px)] rounded-3xl shadow-2xl overflow-hidden flex flex-col p-2"
               style={{
                 top: 'calc(max(1rem, env(safe-area-inset-top)) + 4rem)',
-                backgroundColor: 'var(--glass-bg)',
+                backgroundColor: 'var(--control-pill-bg)',
                 backdropFilter: 'blur(30px)',
                 border: '1px solid var(--glass-stroke)',
               }}

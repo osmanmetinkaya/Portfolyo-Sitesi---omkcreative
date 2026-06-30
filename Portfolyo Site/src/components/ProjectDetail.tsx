@@ -101,8 +101,18 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
 
       <main className="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 px-3 sm:px-4 md:px-8">
         <div className="max-w-[1600px] mx-auto space-y-8 sm:space-y-12">
-          {/* Hero Image Section */}
-          <div className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden group">
+          {/* Hero Image Section — görsel her zaman koyu olduğu için overlay metin
+              + scrim renkleri temadan bağımsız sabitlenir (light modda lacivert
+              metin koyu görselde okunmuyordu). */}
+          <div
+            className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden group"
+            style={{
+              color: '#f0ffc2',
+              '--text-color': '#f0ffc2',
+              '--accent-color': '#f0ffc2',
+              '--overlay-gradient-from': 'rgba(0, 0, 0, 0.85)',
+            } as React.CSSProperties}
+          >
             <motion.img
               initial={{ scale: 1.1, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}

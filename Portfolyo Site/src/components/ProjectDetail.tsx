@@ -79,8 +79,9 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
       className="min-h-[100dvh] w-full relative z-[60]"
       style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
-      {/* Navigation */}
-      <nav className="fixed top-4 sm:top-6 md:top-8 left-0 w-full z-[70] px-4 sm:px-6 md:px-12 flex justify-between items-center pointer-events-none">
+      {/* Navigation — proje etiketi solda (sağ üst global dil/tema kontrolleriyle
+          çakışmasın diye geri butonunun yanında). */}
+      <nav className="fixed top-4 sm:top-6 md:top-8 left-0 w-full z-[70] px-4 sm:px-6 md:px-12 flex items-center gap-3 sm:gap-5 pointer-events-none">
         <motion.div
           style={{ opacity: backButtonOpacity, pointerEvents: backButtonPointerEvents as any }}
           onClick={onBack}
@@ -94,9 +95,7 @@ const ProjectDetail = ({ id, onBack }: ProjectDetailProps) => {
           <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] sm:tracking-[0.4em] opacity-40 group-hover:opacity-100 transition-opacity">{t('gallery_back')}</span>
         </motion.div>
 
-        <div className="flex items-center gap-2 pointer-events-auto">
-          <span className="text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.4em] font-medium opacity-40">{t('project_detail_label')} 0{id}</span>
-        </div>
+        <span className="text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.3em] sm:tracking-[0.4em] font-medium opacity-40">{t('project_detail_label')} 0{id}</span>
       </nav>
 
       <main className="pt-24 sm:pt-28 md:pt-36 pb-16 sm:pb-24 px-3 sm:px-4 md:px-8">

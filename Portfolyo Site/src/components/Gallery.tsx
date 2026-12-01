@@ -87,8 +87,7 @@ const Gallery = ({ onBack }: GalleryProps) => {
                     className="w-full h-full object-cover grayscale transition-all duration-1000 group-hover:grayscale-0 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[var(--overlay-gradient-from)] via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-3 sm:p-4 md:p-6">
-                    <span className="text-[10px] sm:text-[10px] uppercase tracking-[0.3em] opacity-60 mb-0.5 sm:mb-1">{img.tag}</span>
-                    <h3 className="text-sm sm:text-base md:text-xl font-light tracking-tight">{img.title}</h3>
+                    <h3 className="text-sm sm:text-base md:text-xl font-light tracking-tight">{img.tag}</h3>
                   </div>
                 </motion.div>
               );
